@@ -16,6 +16,7 @@
 \usepackage{multicol, multirow}
 \usepackage{enumitem}
 \usepackage{arydshln}
+\usepackage[colorlinks=true, linkcolor=RoyalBlue]{hyperref}
 
 \tcbuselibrary{listings, breakable}
 \tcbuselibrary{theorems}
@@ -86,21 +87,11 @@
     fontupper=\sloppy % Forces compiler to break the line instead of overflowing
 }
 
-
-% \newtcbtheorem[number within=section]{colorthm}{Theorem}{
-%     breakable,
-%     colback=RoyalBlue!5!white,
-%     colframe=RoyalBlue!75!black,
-%     fonttitle=\bfseries,
-%     separator sign={:},
-%     parbox=false,
-%     fontupper=\sloppy
-% }{thm}
-
 \NewTColorBox[use counter=defn]{colordefn}{ O{} o }{
     breakable,
     colback=WildStrawberry!5!white,
     colframe=WildStrawberry!75!black,
+    IfValueT={#2}{label={#2}},
     title={Definition \thedefn\ifblank{#1}{}{: #1}},
     title after break={Definition \thedefn (continued)},
     parbox=false, % Allows for indents in the boxes

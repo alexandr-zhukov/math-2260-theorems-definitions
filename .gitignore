@@ -14,7 +14,7 @@
 *.cb2
 .*.lb
 
-# Intermaediate/build files
+# Intermediate/build files
 *.fdb_latexmk
 *.synctex
 *.synctex(busy)
