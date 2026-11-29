@@ -1,0 +1,28 @@
+# Much of this .gitignore was taken from: https://github.com/github/gitignore/blob/main/TeX.gitignore
+
+# Core LaTeX files to ignore
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+
+# Intermaediate/build files
+*.fdb_latexmk
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+*.rubbercache
+rubber.cache
+
+# Other files
+*.pre

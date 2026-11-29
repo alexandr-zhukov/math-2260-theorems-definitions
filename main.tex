@@ -1,0 +1,1565 @@
+\documentclass{article}
+\usepackage{import}
+\import{./}{lib.tex}
+
+
+
+\DeclareMathOperator{\chr}{char}
+\DeclareMathOperator{\vspan}{Span}
+\DeclareMathOperator{\image}{Im}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Null}{Null}
+\DeclareMathOperator{\nullity}{null}
+\DeclareMathOperator{\RREF}{RREF}
+\DeclareMathOperator{\Row}{Row}
+\DeclareMathOperator{\sgn}{sgn}
+
+
+\begin{document}
+
+\makeheading{Math 2260: Important Theorems and Definitions}{Sasha Zhukov}{Fall 2026}
+
+\section*{Lecture 1 - 9/2/26}
+\begin{colordefn}[Injectivity, Surjectivity, and Bijectivity]
+    Let $A$ and $B$ be sets, and $f \colon A \to B$ be a function. We say $f$ is 
+
+    \begin{enumerate}
+    \item \textbf{Injective} (``into") if $\forall a_1, a_2 \in A, f(a_1) = f(a_2) \implies a_1 = a_2$
+    \item \textbf{Surjective} (``onto") if $\forall b \in B, \exists a \in A$ such that $f(a) = b$
+    \item \textbf{Bijective} (``one-to-one") if $f$ is both injective and surjective.
+    \end{enumerate}
+
+\end{colordefn}
+
+\begin{colordefn}[Image and Preimage]
+    Let $A$ and $B$ be sets, and $f \colon A \to B$ be a function. We call $f(A) = \{b \in B \mid \exists a \in A f(a) = b\}$ the \textbf{image} of $f$.
+
+    Similarly, suppose that $S \subseteq B$. We call $f^{-1}(S) = \{a \in A \mid f(a) \in S\}$ the \textbf{preimage} of $S$.
+
+\end{colordefn}
+
+\section*{Lecture 2 - 9/4/26}
+
+\begin{colordefn}[Field]
+    A field is a set $F$ with 2 operations (maps $F \times F \to F$), called \textbf{addition} and \textbf{multiplication}, such that 
+    \begin{enumerate}
+        \item $\forall a, b \in F, \,  a + b = b + a$ and $ab = ba$ (\textbf{commutativity})
+        \item $\forall a, b, c, \in F, \, (a + b) + c = a + (b + c)$ and $(ab)c = a(bc)$ (\textbf{associativity})
+        \item There exist elements ``$0$" and ``$1$" such that $\forall a \in F, a + 0 = 0 + a = a = a \cdot 1 = 1 \cdot a$ 
+        \item $\forall a \in F, \, \exists ``(-a)" \in F$ such that $a + (-a) = 0$. Similarly, if $a \ne 0$, then $\exists ``a^{-1}" \in F$ such that $a \cdot a^{-1} = a^{-1} \cdot a = 1$.
+        \item $\forall a, b, c \in F, \, (a + b)c = ac + bc$ and $a(b + c) = ab + bc$ (\textbf{distributivity})
+        \item $0 \ne 1$
+    \end{enumerate}
+\end{colordefn}
+
+\begin{colorthm}[Cancellation]
+    Let $F$ be a field. Then, $\forall a, b, c \in F$
+
+    \begin{enumerate}
+        \item $a + c = b + c \implies a = b$
+        \item If $c \ne 0$, then $ac = bc \implies a = b$
+    \end{enumerate}
+
+\end{colorthm}
+
+\section*{Lecture 3 - 9/9/26}
+
+\begin{colordefn}[Charecteristic of a Field]
+    Let $F$ be a field. We call the minimal number $p \in \BN^{+}$ such that
+
+    $$\sum_{k=1}^p 1_F = 0_F$$
+
+    the \textbf{characteristic} of $F$, denoted $\chr(F)$. If such a $p$ does not exist, we denote $\chr(F) = 0$.
+    
+\end{colordefn}
+
+\begin{colorthm}[Prime Characteristics]
+    Let $F$ be a field. If $\chr(F) \ne 0$, then $\chr(F)$ is prime.
+\end{colorthm}
+
+\begin{colordefn}[Vector Space]
+    A vector space over a field $F$ is a set $V$ together with 2 operations called \textbf{addition} ($V \times V \to V$) and \textbf{scaling} ($F \times V \to V$) such that
+    \begin{enumerate}
+        \item $\forall a, b \in V, \,  a + b = b + a$ (\textbf{commutativity}).
+        \item $\forall a, b, c, \in V, \, (a + b) + c = a + (b + c)$ (\textbf{associativity}).
+        \item $\exists$ ``$0_V$'' such that $\forall x \in V, x + 0_V = 0_V + x = x.$
+        \item $\forall x \in V, \, \exists$ ``$-x$'' $\in V$ such that $x + (-x) = 0_V$.
+        \item  $\forall x \in V$, $1_F \cdot x = x$, where $1_F$ is the multiplicative identity of $F$.
+        \item $\forall a, b \in F$ and $\forall x \in V, \, a \cdot (b \cdot x) = (ab) \cdot x$
+        \item $\forall a, b\in F$ and $\forall x, y \in V, \, (a+b) \cdot x = a\cdot x + b \cdot x$ and $a \cdot (x + y) = a \cdot x + a \cdot y$
+    \end{enumerate}
+\end{colordefn}
+
+\begin{colordefn}[Vector Subspace]
+    Suppose that $V$ is a vector space over some field $F$. A subset $W \subseteq V$ is a \textbf{subspace} of $V$ if the restriction of addition and scaling to $W$ makes $W$ a vector space.
+
+\end{colordefn}
+
+\begin{colorthm}[Subspace conditions]
+    Suppose that $V$ is a vector space over field $F$, and $W$ is a set such that $W \subseteq V$. If addition restricted to $W \times W$ has its image in $W$ and so does multiplication restricted to $F \times W$, then $W$ is a subspace of $V$.
+    
+\end{colorthm}
+
+\begin{colordefn}[Vector Space Addition]
+    Suppose that $W_1, W_2$ are subspaces of a vector space $V$ over a field $F$. We define the subspace $W_1 + W_2$ like so
+    $$W_1 + W_2 \equiv \{w_1 + w_2 \in V \mid w_1 \in W_1, w_2 \in W_2\}$$
+\end{colordefn}
+
+\section*{Lecture 4 - 9/14/26}
+
+\begin{colordefn}[Linear independence]
+    Suppose that $V$ is a vector space over a field $F$. We say that $S \subset V$ is \textbf{linearly independent} if $\forall v_1, v_2, \dots v_n \in S$,
+    $$a_1 v_1 + a_2 v_2 + \dots a_n v_n = 0$$
+
+    where $a_1, a_2, \dots a_n \in F$ is only satisfied if $\forall i, a_i = 0_F$. Otherwise, $S$ is \textbf{linearly dependent}
+\end{colordefn}
+
+\begin{colorthm}[Unique linear combination]
+    Suppose that $V$ is a vector space over a field $F$. Then, $S \subset V$ is linearly independent if and only if $\forall v \in \vspan S$, there exists a unique was to write $v$ as a linear combination of vectors in $S$.
+\end{colorthm}
+
+\section*{Lecture 5 - 9/16/26}
+\begin{colorthm}[Linear independence conditions]
+    Suppose that $V$ is a vector space over a field $F$, and $S \subset V$ is linearly independent. Then, $\forall v \in V$, exactly one of the following is true:
+    \begin{enumerate}
+        \item $v \in \vspan S$
+        \item $S \cup \{v\}$ is linearly independent
+    \end{enumerate}
+\end{colorthm}
+
+\begin{colordefn}[Basis and dimension]
+    Suppose that $V$ is a vector space over a field $F$. We say that $S \subset V$ is a \textbf{basis} of $V$ if
+    \begin{enumerate}
+        \item $\vspan S = V$
+        \item $S$ is linearly independent.
+    \end{enumerate}
+    We cann the number of elements in a basis of $V$ the dimension of $V$, denoted $\dim{V}$.
+    
+\end{colordefn}
+
+\begin{colorthm}[Fundamental theorem of basis]
+    Any vector space admits a basis.
+\end{colorthm}
+
+\begin{colorthm}[Replacement]
+    Suppose that $V$ is a vector space over a field $F$. Then, suppose $u_1, u_2, \dots u_n, v_1, v_2, \dots v_m \in V$ such that
+    \begin{enumerate}
+        \item $\vspan\{u_1, \dots u_n\} = V$
+        \item $\{v_1, \dots v_m\}$ is linearly independent
+    \end{enumerate}
+    Then, $m \le n$ and there exist distinct integers $1 \le i_{1}, i_{2}, \dots i_{n-m} \le n$ such that $$\vspan\{v_1, v_2, \dots v_m, u_{i_1}, u_{i_2}, \dots u_{i_{n-m}}\} = V$$
+
+\tcbline
+
+\begin{proof}
+    Since $v_1 \in \vspan\{u_1, \dots u_n\}$, there exist $a_{11}, a_{12}, \dots a_{1n} \in F$ such that $v_1 = a_{11}u_1 + a_{12}u_2 + \dots a_{1n}u_n$. Since $\{v_1, \dots v_m\}$ is linearly independent, $v_1 \ne 0_V$. Thus, at least one of $a_{11} \dots a_{1n}$ is nonzero. Without loss of generality, suppose that $a_{11} \ne 0_F$. Then,
+
+    $$u_{1} = a_{11}^{-1}v_1 - a_{11}^{-1}a_{12}u_2 - a_{11}^{-1}a_{13}u_3 \dots a_{11}^{-1}a_{1n}u_n$$
+
+    Therefore, $u_{1} \in \vspan\{v_1, u_2, u_3, \dots u_n\}$. This implies that $V = \vspan\{v_1, u_2, u_3, \dots u_n\}$, because all $v \in V$ can be written as a linear combination of $\{u_1, \dots u_n\}$, which in turn, can be written as linear combinations of $\{v_1, u_2, u_3, \dots u_n\}$.
+
+    Now, suppose that $\vspan\{v_1, v_2, \dots v_{i-1}, u_{i}, \dots u_n\} =V$. Then, for some $a_{i1}, \dots a_{in} \in F$
+
+    $$v_{i} = a_{i1}v_1 + a_{i2}v_2 + \dots a_{i, i-1}v_{i-1} + a_{ii}u_{i} + \dots a_{in}u_n$$
+
+    One of $a_{i1}, \dots a_{in}$ is nonzero because $u_{i} \ne 0_V$. Without loss of generality, assume that $a_{ii}$ is nonzero. Then, by multiplying by $a_{ii}^{-1}$ and rearranging, we find that $u_i \in \vspan\{v_{1}, \dots v_{i}, u_{i+1}, \dots u_n\}$ $= V$.
+
+    Now, suppose that $m > n$. By repeating the algorithm above, we can show that
+    $$\vspan\{v_1, v_2, \dots v_n\} = V$$
+
+    We have that $v_{n+1} \in V$, so $v_{n+1}$ is a linear combination of $\{v_1 \dots v_n\}$. This contradicts the assumption that the $\{v_1,\dots v_m\}$ is linearly independent. Thus, $m \le n$.
+
+\end{proof}
+\end{colorthm}
+
+\begin{colorthm}[Dimension is well-defined]
+    Suppose $S_1, S_2$ are two finite basis of a vector space $V$ over a field $F$. Then, $\abs{S_1} = \abs{S_2}$.
+\end{colorthm}
+
+\begin{colorthm}[Maximum size of linearly independent sets]
+    Suppose that $V$ is a vector space over field $F$ with finite dimension $\dim{V} = n$. Then, no linearly independent subset of $V$ can have more than $n$ elements.
+\end{colorthm}
+
+\begin{colorthm}[Vector basis generation from linearly independent subsets]
+    Suppose that $V$ is finite-dimensional a vector space over field $F$. Suppose that $\{v_1, \dots v_k\} \subset V$ is linearly independent and $\dim{V} = n$. Then, $k \le n$ and there exist $v_{k+1}, \dots v_{n} \in V$ such that $\{v_1, v_2, \dots v_k, v_{k+1},\dots v_n\}$ is a basis.
+\end{colorthm}
+
+\begin{colorthm}[Conditions on basis]
+    Suppose that $V$ is a vector space over field $F$. Suppose $\dim{V} = n$ and $\{v_1, v_2, \dots v_n\} \subset V$. Then,
+    \begin{enumerate}
+    \item If $\vspan\{v_1, v_2, \dots v_n\} = V$, $\{v_1, v_2, \dots v_n\}$ is a basis.
+    \item If $\{v_1, v_2, \dots v_n\}$ is linearly independent, it is a basis.
+    \end{enumerate}
+\end{colorthm}
+
+\section*{Lecture 6 - 9/21/26}
+\begin{colordefn}[Linear Transformation]
+    Suppose that $V, W$ are vector spaces over a field $F$. A function $T\colon V \to W$ is called a \textbf{linear transformation} if
+    \begin{enumerate}
+        \item $\forall v_1, v_2 \in V, \ T(v_1 + v_2) = T(v_1) + T(v_2)$
+        \item $\forall a \in F, v \in V, \ T(a\cdot v) = a\cdot T(v)$
+    \end{enumerate}
+\end{colordefn}
+
+\begin{colorthm}[Linear transformation]
+    Suppose that $V, W$ are vector spaces over a field $F$, and $T \colon V \to W$ is a function. Then, $T$ is linear if and only if linear combinations are preserved under $T$. That is, $\forall v_1, \dots v_n \in V, a_1, \dots a_n \in F$,
+    $$T\left(\sum_{i=1}^{n}a_iv_i\right) = \sum_{i=1}^{n}a_i T(v_i)$$
+\end{colorthm}
+
+\begin{colordefn}[Image and kernel of a linear transformation]
+    Suppose that $V, W$ are vector spaces over a field $F$, and $T \colon V \to W$ is linear. Then, the \textbf{kernel} of $T$ is
+
+    $$\ker T \equiv \{v \in V \mid T(v) = 0_W\} \subset V$$
+
+    Furthermore, the \textbf{image} of $T$ is
+    $$T(V) \equiv \image T \equiv \{w \in W \mid \exists v \in V, T(v) = w\} \subset W$$
+\end{colordefn}
+
+\begin{colorthm}[Image and kernel spaces]
+    Suppose that $V, W$ are vector spaces over a field $F$, and $T\colon V \to W$ is linear. Then, $\ker T$ and $\image T$ are subspaces of $V$.
+\end{colorthm}
+
+\begin{colorthm}[Dependence of injective and surjectivity on kernel and image]
+     Suppose that $V, W$ are vector spaces over a field $F$, and $T\colon V \to W$ is linear. Then,
+     \begin{enumerate}
+        \item $T$ is injective if and only if $\ker T = \{0_V\}$
+        \item $T$ is surjective if and only if $\image T = W$
+     \end{enumerate}
+\end{colorthm}
+
+\begin{colorthm}[Dimension theorem]
+     Suppose that $V, W$ are vector spaces over a field $F$, and $T\colon V \to W$ is linear. Suppose that $V$ is finite-dimensional. Then,
+     $$\dim(\ker T) + \dim(\image T) = \dim V$$
+     Note that $\dim \{0_V\} = 0_V$ as the basis of $\{0_V\}$ is $\varnothing$.
+
+     \tcbline
+
+     \begin{proof}
+     Set $\dim \ker T = k$, $\dim V = n$. Let $\{v_1, v_2, \dots v_k\}$ of $\ker T$. Then, there exist $v_{k+1},v_{k+2} \dots v_n \in V$ such that $\{v_1, \dots, v_{k}, v_{k+1}, \dots v_n\}$ is a basis of $V$.
+
+     We now show that $\{T(v_{k+1}), \dots T(v_n)\}$ is a basis of $\image T$.
+     
+     First, we show that $\vspan\{T(v_{k+1}), \dots T(v_n)\} = \image T$. Suppose that $w \in \image T$. Then, $\exists v \in V$ such that $T(v) = w$. Since $\{v_1, \dots v_n\}$ is a basis of $V$, there exist $a_1, \dots a_n \in F$ such that 
+
+     $$v = a_1v_1 + \dots a_kv_k + a_{k+1}v_{k+1} + \dots a_nv_n$$
+     Then,
+     \begin{align*}
+     w &= T(v) = a_1T(v_1) + \dots a_kT(v_k) + a_{k+1}T(v_{k+1}) + \dots a_nT(v_n) \\ &= 0 + a_{k+1}T(v_{k+1}) + \dots a_nT(v_n)
+     \end{align*}
+
+     Thus, $\vspan\{T(v_{k+1}), \dots T(v_n)\} = \image T$. Now, we show that $\{T(v_{k+1}), \dots T(v_n)\}$ is linearly independent. Suppose that
+     $$b_{k+1}T(v_{k+1}) + \dots + b_nT(v_n) = 0$$
+
+     for some $b_{k+1}, \dots b_n \in F$. Then,
+     
+     $$T(b_{k+1}v_{k+1} + \dots + b_nv_n) = 0 \implies \{b_{k+1}v_{k+1} + \dots + b_nv_n\} \in \ker T$$
+
+     Since $\{v_1, \dots v_n\}$ is a basis of $\ker T$, $\exists b_1, \dots b_n \in F$ such that 
+     $$b_1v_1 + \dots + b_kv_k = b_{k+1}v_{k+1} + \dots + b_nv_n \implies b_1v_1 + \dots + b_kv_k - b_{k+1}v_{k+1} - \dots - b_nv_n = 0$$
+
+     Since $\{v_1, \dots v_n\}$ is linearly independent, each of the $b_i$ is zero. Thus, $\{T(v_{k+1}), \dots T(v_n)\}$ is linearly independent. Therefore, it is a basis of $\image T$, so
+
+     $$\dim (\image T) = \abs{\{T(v_{k+1}), \dots T(v_n)\}} = n-k \implies \dim (\ker T) + \dim (\image T) = n = \dim V$$
+    \end{proof}
+\end{colorthm}
+
+\begin{colordefn}[Isomorphism]
+   Suppose that $V, W$ are vector spaces over a field $F$, and $T\colon V \to W$ is linear. We call $T$ an \textbf{isomorphism} if it is bijective.
+\end{colordefn}
+
+\begin{colordefn}[The set of homomorphisms]
+    Suppose that $V, W$ are vector spaces over a field $F$. We define the set of \textbf{homomorphisms} from $V$ to $W$ as
+    $$\Hom(V, W) \equiv \{T\colon V \to W \mid T\ \text{is linear}\} \subset \mathrm{Fun}(V, W)$$
+    
+\end{colordefn}
+
+\section*{Lecture 7 - 9/29/26}
+
+\begin{colorthm}[Coordinates of a vector space]
+    Suppose that $V$ is a finite-dimensional vector space over a field $F$. Then, if $\dim V = n$, $V$ is isomorphic to $F^n$.
+    \tcbline
+
+    \begin{proof}
+    Suppose that $B_V = \{v_1, \dots v_n\} \subset V$ is a basis of $V$. Then, $\forall v \in V$, there exist unique $a_1, a_2, \dots a_n \in F$ such that $v = a_1v_1 + a_2v_2 + \dots + a_nv_n$. We call
+
+    $$[v]_{B_V} = \begin{bmatrix}a_1 \\ a_2 \\ \dots \\ a_n\end{bmatrix} \in F^{n}$$
+
+    the \textbf{coordinates} of $V$ with respect to $B_V$.
+
+    We claim that the map $V \to F^n$ given by $v \mapsto [v]_{B_V}$ is an isomorphism. First, we verify that the map is linear. Suppose that $u, w \in V$ such that $u = a_1v_1 + a_2v_2 + \dots + a_nv_n, w = b_1v_1 + b_2v_2 + \dots + b_nv_n$ where $a_1, \dots a_n, b_1, \dots b_n \in F$. Then,
+
+    $$[u]_{B_V} + [w]_{B_V} = \begin{bmatrix}a_1 \\ a_2 \\ \dots \\ a_n\end{bmatrix} + \begin{bmatrix}b_1 \\ b_2 \\ \dots \\ b_n\end{bmatrix} = \begin{bmatrix}a_1 + b_1 \\ a_2 + b_2\\ \dots \\ a_n + b_n\end{bmatrix} = [u + w]_{B_V}$$
+
+    Furthermore, $\forall x \in F$,
+
+    $$x[u]_{B_V} = \begin{bmatrix}xv_1 \\ xv_2 \\ \dots \\ xv_n \end{bmatrix} = [xu]_{B_V}$$
+
+    Thus, the map is linear. Now we verify that it is surjective. Clearly,  $\left[\begin{smallmatrix}a_1 \\ \dots \\ a_n\end{smallmatrix}\right] \in F^n$ is mapped to by $a_1v_1 + \dots + a_nv_n$. Next, we verify that the map is injective. Clearly, the only vector mapping to $\left[\begin{smallmatrix}0_F \\ \dots \\ 0_F\end{smallmatrix}\right]$ is $0_V$, so the kernel of the transformation is $\{0_V\}$, so it is linearly independent (by theorem 14).
+
+    Thus, the map is an isomorphism.
+
+    \end{proof}
+\end{colorthm}
+
+\begin{colordefn}[Matrix]
+    Let $F$ be a field. An $m \times n$ matrix $A$ with entries in $F$ is an array with $m$ rows and $n$ columns of the form
+
+    $$A = (a_{ij})_{m\times n}\begin{bmatrix}
+    a_{11} & a_{12} & \dots & a_{1n} \\
+    a_{21} & a_{22} & \dots & a_{2n} \\
+    \dots \\
+    a_{m1} &  a_{m2} & \dots & a_{mn}
+    \end{bmatrix}$$
+
+    where each of the $a_{ij} \in F$. We denote $\Mat_{m\times n}(F)$ as the set of $m \times n$ matrices over $F$.
+\end{colordefn}
+
+\begin{colorthm}[Matrixes form a vector space]
+    $\forall m,n \in \BZ^{+},\ \Mat_{m\times n}(F)$ is a vector space with dimension $mn$ under term-by-term addition and scaling.
+\end{colorthm}
+
+\begin{colordefn}[Matrix multiplication]
+    Consider matrixes $B = (b_{ij})_{p\times m}$ and $A = (a_{ij})_{m\times n}$. Then, define the matrix $C = BA$, where $C = (c_{ij})_{p \times n}$.
+
+    $$C = (c_{ij})_{p\times n} = \left(\sum_{k=1}^m b_{ik}a_{kj}\right)_{p\times n}$$
+    
+\end{colordefn}
+
+\begin{colorthm}[All linear transformations are matrices]
+    Suppose that $V, W$ are finite-dimensional vector spaces over a field $F$. Suppose that $\dim V = n, \dim W = m$ and $B_V = \{v_1, \dots v_n\}, B_W = \{w_1, \dots w_n\}$ are bases of $V, W$, respectively. Then, the mapping $\Hom(V, W) \to \Mat_{m\times n}(F)$ defined by
+    $$T \mapsto \begin{bmatrix} \vert & \vert & \dots & \vert \\ \left[T(v_1)\right]_{B_W} &  \left[T(v_1)\right]_{B_W}& \dots & \left[T(v_n)\right]_{B_W} \\\vert & \vert & \dots & \vert\end{bmatrix}$$
+    is an isomorphism.
+\end{colorthm}
+
+\begin{colordefn}[Matrix associated to a linear transformation]
+    Suppose that $V, W$ are finite-dimensional vector spaces over a field $F$ with bases $B_V = \{v_1, \dots v_n\}$, $B_W = \{w_1, \dots w_m\}$, respectively. Let $T\colon V \to W$ be a linear transformation. Then, the \textbf{matrix associated to $T$ with respect to $B_V$, $B_W$} is
+    $$\begin{bmatrix} \vert & \vert & \dots & \vert \\ \left[T(v_1)\right]_{B_W} &  \left[T(v_2)\right]_{B_W}& \dots & \left[T(v_n)\right]_{B_W} \\\vert & \vert & \dots & \vert\end{bmatrix}$$
+\end{colordefn}
+
+\begin{colorthm}[Matrix multiplication as function application]
+    Suppose that $V, W$ are finite-dimensional vector spaces over a field $F$ with bases $B_V = \{v_1, \dots v_n\}$, $B_W = \{w_1, \dots w_m\}$, respectively. Let $T\colon V \to W$ be a linear transformation, and let $A$ be the matrix associated to $T$ with respect to $B_V, B_W$.
+    Suppose that $v \in V$. Then,
+
+    $$[T(v)]_{B_W} = A[v]_{B_V}$$
+
+    where $A[v]_{B_V}$ is computed by treating $[v]_{B_V}$ as an $n\times 1$ matrix.
+\end{colorthm}
+
+\section*{Lecture 8 - 9/28/26}
+
+\begin{colordefn}[Identity Functions and Matrixes]
+    Suppose $V$ is a finite-dimensional vector space over a field $F$. Define the \textbf{identity map} of $V$ as
+    \begin{gather*}
+        \id_V: V \to V\\
+        v \mapsto v 
+    \end{gather*}
+
+    Similarly, define the \textbf{identity matrix} of $F^{n}$ as the matrix associated with the transformation $\id_{F^{n}} \in \Mat_{n\times n}(F)$. This matrix is denoted $I_n$, and is equal to
+
+    $$I_n = \begin{bmatrix}
+        1 & 0 & 0 & \dots & 0 \\
+        0 & 1 & 0 & \dots & 0 \\
+        0 & 0 & 1 & \dots & 0 \\
+        \vdots & \vdots & \vdots & \ddots & \vdots \\
+        0 & 0 & 0 & \dots & 1 \\
+    \end{bmatrix}$$
+    
+    Thus, $\forall A \in \Mat_{m\times n}(F),\, AI_n = A = I_mA$
+
+\end{colordefn}
+
+\begin{colordefn}[Inverse Matrix]
+    Suppose that $F$ is a field. For a matrix $A \in \Mat_{n\times n}(F)$, $B \in \Mat{n\times n}(F)$ is an \textbf{inverse} of $A$ if
+    $$BA = AB = I_n$$
+
+    We say that $A$ is \textbf{invertible} if it admits an inverse, denoted $A^{-1}$.
+\end{colordefn}
+
+\begin{colorthm}[Inverse Matrix is Well-Defined]
+    Suppose that $F$ is a field. If $B, C \in \Mat_{n\times n}(F)$ are both inverses of $A \in \Mat_{n\times n}(F)$, then $B = C$.
+
+    \tcbline
+    \begin{proof}
+        $$C = I_{n}C = (BA)C = B(AC) = B(I_n) = B$$
+    \end{proof}
+    
+\end{colorthm}
+
+\section*{Lecture 9 - 9/30/26}
+
+\begin{colorthm}[Isomorphism and invertibility]
+    Suppose that $V, W$ are finite-dimensional vector spaces over a field $F$ with bases $B_V, B_W$, respectively. Let $T\colon V \to W$ be a linear transformation, and let $A$ be the matrix associated to $T$ with respect to $B_V, B_W$. Then, $T$ is an isomoprhism if and only if $A$ is invertible.
+\end{colorthm}
+
+\begin{colorthm}[Injective and surjectivity come in pairs]
+    Suppose that $V, W$ are $n$-dimensional vector spaces over a field $F$, and $T \colon V \to W$ is a linear transformation. Then, $T$ is surjective if and only if it is also injective.
+    \tcbline
+    \begin{proof}
+    We first prove the forward direction. Suppose $T$ is surjective. Then, $\image T = W$, so $\dim \image T = n$. By the dimension theorem, this implies that $\dim \ker T = 0$, which implies that $\ker T = \{0_V\}$, so $T$ is injective.
+
+    Now, suppose that $T$ is injective. Then, by the dimension theorem, $\dim \image T = n$, so the basis of $\image T$ is a set of $n$ linearly independent vectors in $W$. This implies that the basis of $\image T$ is a basis of $W$, so $\image T = W$. Thus, $T$ is surjective.
+\end{proof}
+
+\end{colorthm}
+
+
+\begin{colorthm}[Invertibility of transformations]
+    Suppose that $V, W$ are finite-vector spaces over a field $F$, and $T: V \to W$ is a linear transformation. Furthermore, suppose that for some $S \in \Hom(V, W)$, $T \circ S = \id_{W}$. Then, $T$ is surjective. Furthermore, if the $\dim V = \dim W$, then $T$ is an isopmorphism, and $S \circ T = \id_V$.
+    \tcbline
+    \begin{proof}
+    First, we show that $T$ is surjective. Clearly, if $w \in W$, then $T \circ S(w) = w$. Thus, $T(S(w)) = w$, so $T$ is surjective.
+    
+    By the above theorem, if we assume that $\dim V = \dim W$  this implies that $T$ is injective and also an isomorphism. Thus, if $v \in V,\ T \circ S \circ T(v) = T \circ S (T(v)) = T(v) \implies T(S \circ T(v)) = T(v)$. Since $T$ is injective, this implies that $v = S \circ T(V)$, so $S \circ T(v) = \id_V$.
+    \end{proof}
+\end{colorthm}
+
+\begin{colorthm}[Inverse Matrixes act on both sides]
+    Suppose that $F$ is a field. Then, Suppose that that $A, B \in \Mat_{n\times n}(F)$ such that $AB = I_n$. Then, $BA = I_n$.
+    \tcbline
+    \begin{proof}
+        Consider the transformations associated with matrixes $A$ and $B$, and call them $T_A: F^{n} \to F^n,\, T_B: F^{n} \to F^n$. Then, $T_B \circ T_A = \id_{F^n}$, which, by the above theorem, implies that $T_A \circ T_B = \id_{F^n}$, which implies that $AB = I_n$.
+        
+    \end{proof}
+\end{colorthm}
+
+\begin{colorthm}[Base change matrix invertibility]
+    Suppose that $V$ is a finite-dimensional vector space over a field $F$, and $B = \{v_1, v_2, \dots v_n\}$ is a basis of $V$. Then, suppose that $u_1, u_2, \dots u_n \in V$. Define the matrix
+
+    $$P = \begin{bmatrix}
+    \vert & \vert & \dots & \vert \\
+    [u_1]_{B} & [u_2]_{B} & \dots & [u_n]_{B} \\
+    \vert & \vert & \dots & \vert
+    \end{bmatrix}$$
+
+    Then, $\{u_1, u_2, \dots u_n\}$ is a basis if and only if $P$ is invertible.
+    \tcbline
+
+    \begin{proof}
+    We first show the forward direction. Suppose that $U \equiv \{u_1, u_2, \dots u_n\}$ is a basis of $V$. Then, consider the matrix
+
+    $$A = \begin{bmatrix}
+    \vert & \vert & \dots & \vert \\
+    [v_1]_{U} & [v_2]_{U} & \dots & [v_n]_{U} \\
+    \vert & \vert & \dots & \vert
+    \end{bmatrix}$$
+
+    Note that $\forall v \in V$, $[v]_U = A[v]_B$. Similarly, $[v]_B = P[v]_U$. Therefore, $[v]_B = PA[v]_B$. Since this is true for all $v$, $PA = I_n$. By the above theorem, this implies that $AP = I_n$.
+
+    Now, suppose that $P$ is invertible. It suffices to show that $\vspan U = V$, which we will show by demonstrating that $\forall j,\, 1 \le j \le n,\, v_j \in \vspan U$. To show this, we show that there exists an $x \in F^n$ such that $[v_j]_{B} = Px$. Since $P$ is invertible, $x$ is precisely $P^{-1}[v_j]_B$. Thus, $v_j \in \vspan U$, so $U$ is a basis.
+    \end{proof}
+\end{colorthm}
+
+\begin{colorthm}[Base change matrix application]
+    Suppose that $V, W$ are finite-dimensional vector spaces over a field $F$. Suppose that $B_V$ and $B'_V$ are bases of $V$, and $B_W$ and $B'_W$ are bases of $W$. Suppose that $P, Q$ are matrices such that $\forall v \in V,\, w \in W, \ P[v]_{B'_V} = [v]_{B_V}$, and $Q[w]_{B'_W} = [w]_{B_W}$ Then, suppose that $T: V \to W$ is a linear transformation, and $A$ is the matrix associated to $T$ with respect to $B_V$, $B_W$. Then, the matrix associated to $T$ with respect to $B'_V$, $B'_W$ is
+    $$A' = Q^{-1}AP$$
+    Note that $Q$ must be invertible by the above theorem.
+    \tcbline
+    \begin{proof}
+        We have that $\forall v \in V$, $[T(v)]_{B_W} = A[v]_{B_V}$. Thus,
+        
+        $$Q[T(v)]_{B'_W} = [T(v)]_{B_W} = AP[v]_{B'_V}$$
+
+        Multiplying both sides by $Q^{-1}$ (which we know is invertible as it is a base change matrix!) yields
+
+        $$[T(v)]_{B'_W} = Q^{-1}AP[v]_{B'_V}$$
+    \end{proof}
+\end{colorthm}
+
+\begin{colorthm}[Condition for the existence of an inverse matrix]
+    Suppose that $F$ is a field. Let $A \in \Mat_{m\times n}(F)$. Then, there exists a matrix $B \in \Mat_{n \times m}(F)$ such that $AB = I_{m}$ and $BA = I_n$ if and only if $n \le m$ and the columns of $A$ (viewed as vectors in $F^m$) are linearly independent.
+\end{colorthm}
+
+\section*{Lecture 10 - 10/5/26}
+\begin{colorthm}
+    Suppose that $V, W$ are finite dimensional vector spaces over a field $F$. Then, there exists a basis $B_V = \{v_1, \dots v_n\}$ of $V$, a basis $B_W = \{w_1, \dots w_n\}$ of $W$, and a $k \in \BZ^{+}$ where $k \le \min(n, m)$ such that
+
+    $$T(v_i) = \begin{cases}
+        w_i &\text{when } 1 \le i \le k \\
+        0_W &\text{when } k + 1 \le i \le n
+    \end{cases}$$
+    \tcbline
+
+    \begin{proof}
+        Let $n = \dim V$. Let $k = n - \dim \ker T = \dim \image T$ and let $\{v_{k+1}, \dots v_n\}$ be a basis of $\ker T$. Extend $\{v_{k+1}, \dots v_n\}$ to be a basis of $V$, and denote it $B_V = \{v_1, \dots v_k, v_{k+1} \dots v_n\}$.
+        
+        We claim that $\{T(v_1), \dots T(v_k)\}$ is a basis of $\image T$. Since $k = \abs{\{T(v_1), \dots T(v_k)\}} = \dim \image T$ it suffices to show that $\{T(v_1), \dots T(v_k)\}$ spans $\image T$. 
+
+        Suppose that $w \in \image T$. Then, $w = a_1T(v_1) + \dots + a_nT(v_n)$ for some $a_1, \dots a_n \in F$. However, since $v_{k+1}, \dots v_n \in \ker T$, $w = a_1T(v_1) + \dots + a_kT(v_k)$. Thus, $\image T \subseteq \vspan \{T(v_1), \dots T(v_k)\}$. However, $\vspan \{T(v_1), \dots T(v_k)\}$ is clearly contained by $\image T$, so $\vspan \{T(v_1), \dots T(v_k)\} = \image T$.
+
+        Now, denote $w_1 = T(v_1), w_2 = T(v_2), \dots w_k = T(v_k)$. Then, extend $\{w_1, \dots w_k\}$ to be a basis of $W$, denoted $B_W = \{w_1, \dots w_k, w_{k+1}, \dots w_m\}$. $B_W$, $B_V$ and $k$ satisfy the conditions of the theorem.
+    \end{proof}
+\end{colorthm}
+
+\begin{colorthm}[Corollary to Theorem 28]
+    Suppose $F$ is a field. Then, $\forall A \in \Mat_{m \times n}(F)$, there exists an invertible $P \in \Mat_{m\times m}(F)$ and an invertible $Q \in \Mat_{n \times n}(F)$ such that
+
+    $$PAQ = \begin{bmatrix}
+        I_{k} & 0 \\ 0 & 0
+    \end{bmatrix}$$
+    For a unique $k \in \BZ^+$ such that $1 \le k \le \min(m, n)$.
+
+    \tcbline
+
+    \begin{proof}
+        $A$ is the matrix associated to some transformation—which we will call $T_A$—with respect to the standard bases of $F^{n}$ and $F^{m}$. Let $k = n - \dim \image T_A$. By theorem 28, there exists a basis $B_n = \{v_1, \dots v_n\}$ of $F^{n}$ and a basis $B_m = \{w_1, \dots w_m\}$ of $F^{m}$ such that 
+
+        $$T_A(v_i) = \begin{cases}
+        w_i &\text{when } 1 \le i \le k \\
+        0_W &\text{when } k + 1 \le i \le n
+        \end{cases}$$
+
+        Let $Q \in Mat_{n\times n}(F)$ be the base-change matrix from $B_n$ to the standard basis of $F^n$, and let $P$ be the base-change matrix from the standard basis of $F^m$ to $B_n$. Then, by theorem 26, the matrix associated to $T_A$ with respect to these two bases is
+        
+        $$PAQ = \begin{bmatrix}
+        I_{k} & 0 \\ 0 & 0
+        \end{bmatrix}_{m\times n}$$
+        
+        Now, suppose that $P' \in \Mat_{n\times n}(F)$, $Q' \in \Mat_{m\times m}(F)$ such that 
+        $$P'AQ' = \begin{bmatrix}
+        I_{k'} & 0 \\ 0 & 0
+        \end{bmatrix}_{m\times n}$$
+        For some $k' \in \BZ^+$ such that $1 \le k \le \min(m, n)$.
+
+        However, this implies that $\dim \image T_A = k'$. However, $\dim \image T_A$ is fixed, so $k'=k$.
+    \end{proof}
+\end{colorthm}
+
+\begin{colordefn}[Column Space and rank]
+    Let $F$ be a field. Suppose that $A \in \Mat_{m \times n}(F)$ and $\{\alpha_1, \alpha_2, \dots \alpha_n\} \in F^{m}$ are the columns of $A$. Then, the \textbf{column space} of $A$ is defined to be
+    $$\Col(A) = \vspan\{\alpha_1, \alpha_2, \dots \alpha_n\}$$
+    We define the \textbf{rank} of $A$ by $\rank(A) \equiv \dim(\Col A)$.
+
+    Furthermore, suppose that $T$ is a linear transformation between two vector spaces. We define $\rank(T)$ as the rank of \textbf{any} matrix associated to $T$.
+\end{colordefn}
+
+\begin{colorthm}[Rank is well-defined]
+    Suppose that $V, W$ are finite-dimensional vector spaces over a field $F$, with $n = \dim V$ and $m = \dim W$, and $T \colon V \to W$ is a linear transfomation. Then, let $A, A' \in \Mat_{m \times n}(F)$ be matrices associated to $T$ with respect to different bases. Then, $\rank(A) =\rank(A')$.
+    \tcbline
+    \begin{proof}
+    We claim that $\rank(A) =\dim \Col(A) = \dim \image T$. Let $B_V=\{v_1,\ldots,v_n\}$ and $B'_V=\{v'_1,\ldots,v'_n\}$ be the bases of $V$ associated with $A$ and $A'$, respectively. Let $B_W$ and $B'_W$ be the corresponding bases of $W$.
+    We first show that
+    $$\Col(A) = U \equiv \left\{[w]_{B_W} \mid w \in \image T\right\}$$
+    By definition, $\Col(A) =\vspan \{[T(v_1)]_{B_W}, \dots [T(v_n)]_{B_W}\}$. Therefore, if $x \in \Col(A)$,
+    $$x = a_1[T(v_1)]_{B_W} + \dots + a_n[T(v_n)]_{B_W} \quad (a_1, \dots a_n) \in F$$
+    Thus,
+    $$x = [T(a_1v_1 + \dots + a_nv_n)]_{B_W}$$
+    Therefore, $\Col(A) \subseteq U$. Now, suppose that $y \in U$. Then, for some $b_1 \dots b_n \in F$,
+    $$y = [b_1T(v_1) + \dots b_nT(v_n)]_{B_W} \implies y = b_1[T(v_1)]_{B_W} + \dots + b_n[T(v_n)]_{B_W} \in \Col(A)$$
+    Thus, $\Col (A) = U \implies \rank(A) = \dim \Col (A) = \dim U$. Clearly, (by application of theorem 16) $U$ is isomorphic to $\image T$, so $\dim U = \dim \image T \implies \rank(A) = \dim \image T$.
+
+    By similar reasoning, $\rank(A') = \dim \image T = \rank(A)$.
+    \end{proof}
+\end{colorthm}
+
+\begin{colordefn}[Upper Triangular Matrices]
+Suppose that $F$ is a field. Then, $A \in \Mat_{n\times n}(F)$ with $A = (a_{ij})_{n\times n}$ is \textbf{upper triangular} if $a_{ij} = 0$ when $i > j$. Furthermore, $A$ is \textbf{strictly upper triangular} if $a_{ij} = 0$ when $i \ge j$.
+\end{colordefn}
+
+\begin{colordefn}[Nilpotence]
+    Suppose that $V$ is a vector space over a field $F$, and $T \colon V \to V$ is linear. Then, $T$ is \textbf{nilpotent} if for some $m \in \BZ^{+}$, $T^{m} = 0_{\Hom(V, V)}$.
+\end{colordefn}
+
+\begin{colorthm}
+     Suppose that $V$ is a finite-dimensional vector space over a field $F$, and $T \colon V \to V$ is linear. Then, $T$ is nilpotent if and only if there exists a basis $B_V$ of $V$ such that the matrix associated to $T$ with respect to $B_V$ is strictly upper triangular.
+     \tcbline
+     \begin{proof}
+     The reverse direction is trivial by computation; the number of non-zero elements in a strictly upper-triangular matrices decreases with every additional power.
+     
+     The forward direction is far more challenging to prove. Suppose that $T \colon V \to V$ is nilpotent. Clearly, if $T = 0$, then the matrix associated to $T$ is the zero matrix with respect to all bases. Thus, we only consider $T \ne 0$. (A way to eliminate this degenerate case is by setting $T^0 = \id_V\ \forall T$). Let $m \in \BZ^+$ be the minimum $m$ such that $T^m = 0$. Then, $T^{m-1} \ne 0 \implies \exists v \in V, T^{m-1}(v) \ne 0$. This implies that $T^i(v) \ne 0$ for $1 \le i \le m -1$.
+
+     Now, we claim that
+     $$\ker \id_V = \{0\} \subset \ker T \subset \ker T^2 \subset \dots \subset \ker T^{m} = V$$
+
+     Where the subsets are strict. In other words, the relation $\ker T^{j-1} \subseteq \ker T^{j}$ is trivial; we claim that $\ker T^{j-1} \ne \ker T^j$ when $j \le m$.
+
+     We know that there exists a $v \in V$ such that $T^{m-1}(v) \ne 0$. This implies that $T(v) \not \in \ker T^{m-2}$. More generally, for $1\le j \le 1$, $T^j(v) \in \ker T^{m-j}$ but $T^{j}(v) \not \in \ker T^{m - j -1}$. Thus, when $i\le m$, $\ker T^{i-1} \ne \ker T^i$.
+
+     Now, let $\{v_1, \dots v_{\ell_1}\}$ be a basis of $\ker T$. Extend it to be a basis of $\ker T^2$, denoted $\{v_1, \dots v_{\ell_1}, v_{\ell_1}+1, \dots v_{\ell_2}\}$. Repeat this process $m$ times, so that
+     $$B = \{v_1, \dots v_{\ell_1}, v_{\ell_1}+1, \dots v_{\ell_2}, v_{\ell_2}+1, \dots v_{\ell_m} \}$$
+     Is a basis of $\ker T^m = V$. Note that $\ell_{j} = \dim \ker T^{j}$. 
+     Then, for $j \le m$,
+     \begin{equation}
+     T(v_{\ell_{j-1}+1}), T(v_{\ell_{j-1}+2}) \dots T(v_{\ell_{j}}) \in \vspan\{v_1, \dots v_{\ell_{j-1}}\} \label{eq:32_1}
+    \end{equation}
+     We claim that this property implies that the matrix associated to $T$ with respect to $B$ is strictly upper triangular. In particular, \eqref{eq:32_1} implies that the coordinates of $T(v_{\ell_{j-1}+1}) \dots T(v_{\ell_{j}})$ with respect to $B$ all have only zeros below the $j-1$st entry (from the top) in their column-vector represenstation. Clearly, $j-1 < \ell_{j-1}$, so the matrix is strictly upper triangular.
+     \end{proof}
+\end{colorthm}
+
+\section*{Lecture 11 - 10/16/26}
+
+\begin{colordefn}[Idempotence]
+    Suppose that $V$ is a vector space. Then, a linear transformation $T \colon V \to V$ is \textbf{idempotent} if
+    $$T^2 = T$$
+\end{colordefn}
+
+\begin{colorthm}[Idempotence theorem]
+    Suppose $V$ is a vector space, and $T \colon V \to V$ is an idempotent linear transformation.
+    $$V = \ker T \oplus \image T \text{ and } T\vert_{\image T} = \id_{\image T}$$
+    \tcbline
+    \begin{proof}
+        First, we show that $T\vert_{\image T} = \id_{\image T}$. Clearly, if $v \in \image T$, then $v = T(u)$ for some $u \in V$. Thus, 
+        $$T(v) = T(T(u)) = T^2(u) = T(u) = v$$
+        Therefore, $T\vert_{\image T} = \id_{\image T}$.
+    
+        Now, we show $\ker T \cap \image T = \{0\}$. Suppose that $v \in \ker T \cap \image T$. Since $v \in \image T$, the above implies that $T(v) = v$. Furthermore, since $v \in \ker T$,  $v = T(v) = 0$.
+
+        Now, we show that $V = \ker T + \image T$. Suppose that $v \in V$. Then, $T(v) \in \image T \implies \exists u \in \image T, \, T(u) = v$. Thus, $0= T(v) - T(u) = T(v-u) \implies v - u \in \ker T$. Now, we have that $v = v - u + u$, where $v - u \in \ker T$ and $u \in \image T$. Therefore, $V = \ker T + \image T$.
+    \end{proof}
+\end{colorthm}
+
+\begin{colorthm}[Generalized idempotence theorem]
+    Suppose that $V$ is a finite-dimensional vector space. Then, suppose that $T\colon V \to V$ is a linear transformation. Then, there exist $k$ such that
+    \begin{gather}
+    \{0\} = \ker T^0 = \ker \id_{V} \subset \ker T \subset \ker T^2 \subset \dots \subset \ker T^{k-1} \subset T^{k} = \ker T^{k+1} = \ker T^{k+2} = \dots \label{eq:33_1} \\
+    V = \image \id_V = \image T^0 \supset \image T \supset \image T^2 \supset \dots \supset \image T^{m-1} \supset \image T^{k} = \image T^{k+1} = \image T^{k+2} = \dots \label{eq:33_2}
+    \end{gather}
+    where the $\subset$ and $\supset$ are strict. Furthermore, for $m, n \ge k$
+    $$V = \ker T^n \oplus \image T^m$$
+    \tcbline   
+    \begin{proof}
+        First, we show that $\forall i \in N$, $\ker T^i \subseteq \ker T^{i+1}$. Suppose that $v \in \ker T^i$. Then, $T^i(v) = 0 \implies T^{i+1}(v) = T(0) = 0$ as $T$ is linear. Therefore, $v \in \ker T^{i+1} \implies \ker T^{i} \subseteq \ker T^{i+1}$.
+
+        Next, we show that there exists a $k \in \BN$ such that $\ker T^{k} = \ker T^{k+1}$. Let $B_1$ be a basis of $\ker T^1$. Since $\ker T \subseteq \ker T^2$ and both are subspaces of $V$, we can extend $B_1$ to be a basis of $\ker T^2$, denoted $B_2$. Repeat this process so that for all $i \in \BN$, $B_i$ is a basis of $\ker T^i$ and $B^{i} \subseteq B^{i+1}$.
+        
+        Now, assume for the sake of contradiction that there does not exists a $k \in \BN$ such that $\ker T^{k} = \ker T^{k+1}$. Now suppose (for the sake of contradiction) that for some $i \in \BN$, $\abs{B_i} = \abs{B_{i+1}}$. Then, since $B_i \subseteq B_{i+1}$, this implies that $B_i = B_{i+1}$. However, this implies that $$\ker T^i = \vspan B_i = \vspan B_{i+1} = \ker T^{i+1}$$
+        which is a contradiction to the assumption. Therefore, $\forall i \in N$,
+        $$\dim (\ker T^{i}) = \abs{B_i} < \abs{B_{i+1}} = \dim (\ker T^{i+1})$$
+        However, since $V$ is finite dimensional, this implies that $\dim (\ker T^{\dim V + 1}) > \dim V$, which is clearly a contradiction. Therefore, there must exist a $k \in \BN$ such that $\ker T^{k} = \ker T^{k+1}$.
+
+        Finally, we show that if for some $j \in \BN$, $\ker T^{j} = \ker T^{j+1}$, then $\ker T^{j+2} = \ker T^{j+1} = \ker T^{j}$. Suppose that $v \in \ker T^{j+2}$. Then, $0 = T^{j+2}(v) = T^{j+1}(T(v)) \implies T(v) \in \ker T^{j+1} = \ker T^{j}$. Therefore, $0 = T^{j}(T(v)) = T^{j+1}(v) \implies v \in \ker T^{j+1}$. Thus, $\ker T^{j+2} \subseteq \ker T^{j+1}$. But, $\ker T^{j+1} \subseteq \ker T^{j+2}$, so $\ker T^{j+2} = \ker T^{j+1} = \ker T^{j}$.
+
+        This result implies that there exists a $k$ that satisfies condition \eqref{eq:33_1}.
+        
+        From now one, let $k$ be the minimum such $k$. In other words, $k$ is the smallest number such that $\ker T^{k} = \ker T^{k+1}$; the subsets are strict for smaller powers of $T$.
+
+        Now we show that $k$ also satisfies condition \eqref{eq:33_2}.
+
+        First, suppose that $v \in \image T^{i + 1}$ for some $i \in \BN$. Then, for some $u \in V$, $T^{i}(T(u)) = v \implies v \in \image T^i \implies \image T^{i+1} \subseteq \image T^{i}$.
+
+        The dimension theorem requires that for $j \in \BN$,
+        $$\dim \image T^{j} = \dim V - \dim \ker T^{j}$$
+        But, since $\dim \ker T^{j+1} > \dim \ker T^j$ when $j < k$, this implies that when $j < k$, $\dim \image T^{j+1} < \dim \image T^{j} \implies \image T^{j+1} \subset \image T^j$.
+        
+        Furthermore, if $i \in \BN$, then 
+        $$ \dim \image T^{k+i} = \dim V - \dim (\ker T^{k+i}) = \dim V - \dim \ker T^k = \dim \image T^k$$
+        Thus, $\image T^{k+i} = \image T^{k}$. Therefore, $k$ also satisfies condition \eqref{eq:33_2} of the theorem.
+
+        Finally, we have that when $m, n \ge k$, then $\ker T^n = \ker T^k$ and $\image T^m = \image T^k$. If we let $S = T^k$, then we have $\image S^2 = \image S$. We showed on pset 6 (problem 4) that this implies that $V = \ker S \oplus \ker \image S$.
+    \end{proof}
+    \end{colorthm}
+    \section*{Duality}
+    \begin{colordefn}[Evaluation function]
+        Consider a set $S$ and a field $F$. Then, for $s \in S$, define the map called the \textbf{evaluation at $s$} to be $\ev_s: \Fun(S, F) \to F$, such that $f \mapsto f(s)$.
+
+    \end{colordefn}
+    \begin{colordefn}[Dual Space]
+        Let $V$ be a vector space over a field $F$. Denote the \textbf{dual space} of $V$ to be $V^*$, and let it be the vector space of $\Hom(V, F)$ under function addition and scaling.
+    \end{colordefn}
+
+    \begin{colorthm}[Basis of $V^*$]
+        Suppose $V$ is a finite-dimensional vector space over a field $F$. Let $B_V = \{v_1, v_2, \dots v_n\}$ be a basis of $V$. Then $B^*_V = \{v_1^*, v_2^*, \dots v_n^*\}$, where $v_i^*: V \to F$ such that
+        $$v_i^*: v_j \mapsto \begin{cases}1_F\quad i = j \\ 0_F \quad i \ne j\end{cases}$$
+        is a basis of $V^*$.
+        \tcbline
+        \begin{proof}
+            Let $n = \dim V$. Observe that $V^*$ is isomorphic to $\Mat_{1 \times n}(F)$, as it maps vectors in $V \simeq F^n$ to $F$. Let $\varphi \colon V^* \to \Mat_{1 \times n}(F)$ be the isomorphism that maps $v^* \in V^*$ to the matrix associated with $v^*$ with respect to the basis $B_V$. Then, $\varphi(v^*_i)$ is the $1\times n$ matrix with zeros in all positions expect for the $i$th position. Clearly, $\{\varphi(v_1^*), \varphi(v_2^*), \dots \varphi(v_n^*)\}$ is a basis of $\Mat_{1\times n}(F)$, so $\{v_1^*, \dots v_n^*\}$ is a basis of $V^*$.
+        \end{proof}
+    \end{colorthm}
+
+    \begin{colorthm}[Dual of a dual]
+        If $V$ is a finite-dimensional vector space over a field $F$, then
+        $V \simeq (V^*)^*$.
+        \tcbline
+        \begin{proof}
+        This proof is informal. Consider the isomorphism $\varphi \colon V \to (V^*)^*$, $u \mapsto \ev_u$. By direct computation ($a\ev_u + b\ev_v = \ev_{au + bv}$), the map is linear. Now, suppose that $u \in \ker \phi$. Then, $\ev_u = \ev_0 \implies u = 0$. Note that $\ev_0$ maps all elements of $V^*$ to $0$. Thus, $\phi$ is injective.
+        
+        Now, suppose that $g \in (V^*)^*$. Then, $g$ is a linear map from $V^*$ to $F$. Recall $V^* \simeq \Mat_{1\times n}(F)$. Thus, the matrix associated to $g$ with respect to $B_V^*$ (the standard basis of $V^*$) is an element of $\Mat_{n\times 1}(F)$, where $n = \dim V$. Note that the matrix is right multiplied, not left multiplied as we are using the $1 \times n$ matrix representation of $V^*$. Thus, each matrix is an element of $F^n \simeq V$. The evaluation function at $u$ is just the equivalent to right multiplication by the coordinate of $u$ with respect to a basis of $V$.
+        \end{proof}
+    \end{colorthm}
+
+\begin{colorthm}
+    Syppose that $V$ is a finite-dimensional vector space over a field $F$. Then, for all $v \in V$ such that $v \ne 0$, we can find $f \in V^*$ such that $f(v) \ne 0$.
+    \tcbline
+    \begin{proof}
+        Extend $\{v\}$ to a basis $\{v, v_2, \dots v_n\}$ of $V$. Define $f \in V^*$ by $f(v) = 1$, $f(v_i) = 0$.
+    \end{proof}
+\end{colorthm}
+
+\section*{Lecture 12 - 10/12/26}
+
+
+\begin{colordefn}[Dual Transformation]
+    Suppose that $V, W$ are finite-dimensional vector spaces over a field $F$, and suppose that $T \colon V \to W$ is linear. Let $V^*$ and $W^*$ be the dual spaces of $V$ and $W$, respectively. Define the \textbf{dual transformation} of $T$ by
+    \begin{alignat*}{3}
+        T^* \colon &W^* && \to \quad &&V^* \\
+        &g && \mapsto && g \circ T
+    \end{alignat*}
+\end{colordefn}
+
+\begin{colordefn}[Transpose of a Matrix]
+    Suppose $F$ is a field, and $A = (a_{ij})_{m\times n} \in \Mat_{m\times n}(F)$. Then, the \textbf{transpose} or \textbf{transposition} of $A$ is
+    $$A^T \equiv (a^T_{ij})_{n \times m} = (a_{ji})_{n \times m} \in \Mat_{n \times m}(F)$$
+    
+\end{colordefn}
+
+\begin{colorthm}[Matrix associated to Dual]
+    Suppose that $V, W$ are finite-dimensioanl vector spaces over a field $F$ with bases $B_V, B_W$, dual spaces $V^*, W^*$, and corresponding dual bases $B_V^*, B_W^*$ respectively. Then, suppose that $T: V \to W$ is linear, and $T^*: W^* \to V^*$ is its dual. Suppose $A$ is the matrix associated to $T$ with respect to $B_V, B_W$. Then, the matrix asscoiated to $T^*$ with respect to $B_W^*, B_V^*$ is $A^T$.
+    \tcbline
+    \begin{proof}
+        Suppose that $B_V = \{v_1, \dots v_n\}$, $B_V^* = \{v_1^* \dots v_n^*\}$, $B_W = \{w_1, \dots w_m\}$ and $B_W^*= \{w_1^*, \dots w_m^*\}$. Let $(a_{ij})_{m\times n}$ be the indices of $A$. 
+        % For some $j \in \BZ^+\ 1 \le j \le m$, we have
+        % $$T(v_j) = \sum_{i = 1}^m a_{ij}w_i$$
+        
+        Now, suppose that $C = (c_{ij})_{n \times m} \in \Mat_{n \times m}(F)$ is the matrix associated to $T^*$ with respect to $B_W^*$ and $B_V^*$. For some $j \in \BZ^+\ 1 \le j \le m$, we have
+        $$T^*(w_j^*) = w_j^* \circ T$$
+        However, for all $v_k \in B_V$,
+        $$T^*(w_j^*) = \sum_{i = 1}^n c_{ij} v^*_i \implies \left[T^*(w_j^*)\right](v_k) = \sum_{i=1}^n c_{ij}v^*_i(v_k) = c_{kj}$$
+        Thus,
+        \begin{align*}
+            c_{jk} &= (w_j^* \circ T)(v_k) = w_j^*(T(v_k)) = w_j^*\left(\sum_{i=1}^ma_{ik}w_i\right) = \sum_{i=1}^m a_{ik}w_j^*(w_i) = a_{jk}
+        \end{align*}
+        This implies that $C = A^T$ by definition.
+    \end{proof}
+\end{colorthm}
+
+\begin{colorthm}
+    Suppose $F$ is a field. Then, suppose $A \in \Mat_{m \times n}(F)$ and $B \in \Mat_{n \times k}(F)$. Then,
+    $$(AB)^T = B^TA^T$$
+    \tcbline
+    \begin{proof}
+    Define
+    \begin{alignat*}{6}
+        T\colon &F^n &&\to \ &&F^m \qquad S \colon &&F^k &&\to \ &&F^n \\
+        &x &&\mapsto &&Ax &&y &&\mapsto &&By
+    \end{alignat*}
+    Then, let $T^*$ and $S^*$ be their duals. It suffices to show that $S^* \circ T^* = (T \circ S)^*$. Suppose that $v \in (F^m)*$. Then, $v$ is a mapping from $F^m \to F$. Then, $T^*(v)$ is a mapping from $F^n$ to $F$. Furthermore, $[T^*(v)](u) = (v \circ T) (u)$. Next, we have that $S^* \circ T^*$ is a mapping from $(F^m)^*$ to $(F^k)^*$. Thus, $(S^* \circ T^*) (v)$ is a mapping from $F^k$ to $F$. Specifically, $[(S^* \circ T^*) (v)](u) = (v \circ T \circ S)(u)$.
+
+    However, $u \mapsto (v \circ T \circ S)(u)$ is precisely equal to $[(S \circ T)^*](v)$!
+    \end{proof}
+\end{colorthm}
+
+\section*{Linear Systems}
+\begin{colordefn}[Elementary Operations on a linear system]
+    The \textbf{elementary operations on a linear system are}
+    \begin{enumerate}
+        \item Interchange two equations
+        \item Add a scalar multiple of a row to another row
+        \item Multiply 1 row by a nonzero numbers
+    \end{enumerate}
+\end{colordefn}
+
+\begin{colordefn}[Elementary Matrices]
+    The \textbf{elementary matrices} associated with each elementary operation are
+    \begin{enumerate}
+        \item Switching row $i$ with row $j$:
+        $${
+        \setlength\arraycolsep{3pt}
+        % \renewcommand{\arraystretch}{0.7}
+        \begin{bmatrix}
+            1 \\
+            & \smash{\ddots} \\
+            & & 1 \\
+            & & & 0 & \dots & 1_{ij} \\
+            & & & \vdots & & \vdots \\
+            & & &  1_{ji} & \dots & 0 \\
+            & & & & & & 1 \\
+            & & & & & & & \smash{\ddots} \\
+            & & & & & & & & 1
+        \end{bmatrix}}$$
+        \item Adds $c \in F$ times row $j$ to row $i$.
+        $$
+        {\setlength\arraycolsep{3pt}
+        \begin{bmatrix}
+            1 \\
+            & \smash{\ddots} \\
+            & & 1 & \dots & c_{ij} \\
+            & &  & \smash{\ddots} & \vdots \\
+            & & & &  1 \\
+            & & & & & \smash{\ddots} \\
+            & & & & & & 1
+        \end{bmatrix}}$$
+        \item Multiplies row $i$ by a nonzero number $c \in F$.
+                $$
+        {\setlength\arraycolsep{3pt}
+        \begin{bmatrix}
+            1 \\
+            & \smash{\ddots} \\
+            & & c_{ii} \\
+            & & & \smash{\ddots} \\
+            & & & & 1
+        \end{bmatrix}}$$
+    \end{enumerate}
+\end{colordefn}
+
+\begin{colorthm}
+    All elementary matrices are invertible.
+\end{colorthm}
+
+\begin{colordefn}[Null space and nullity]
+    Suppose that $A \in \Mat_{m \times n}(F)$. We define the \textbf{null space} of $A$ as
+    $$\Null(A) \equiv \{x \in F^n\, \vert\, Ax = 0\}$$
+    Similarly, we define the \textbf{nullity} of $A$ as
+    $$\nullity(A) \equiv \dim \Null(A)$$
+\end{colordefn}
+
+\begin{colorthm}
+    If $P \in \Mat_{m \times m}(F)$ and $A \in \Mat_{m \times n}(F)$ and $P$ is invertible, then
+    $$\Null(A) = \Null(PA)$$
+    Furthermore, if $b \in F^m$, then
+    $$\{x \in F^n\, \vert \, Ax = b\} = \{x \in F^n \, \vert \, PAx = Pb\}$$
+\end{colorthm}
+
+\section*{Lecture 13 - 10/14/26}
+
+\begin{colordefn}[Reduced Row Echelon Form]
+    A matrix is in \textbf{reduced row echelon form} (RREF) if
+    \begin{enumerate}
+        \item The first nonzero entry (called the \textbf{leading} or \textbf{pivot} entry) of each row (if it exists) is 1
+        \item Each leading entry is \emph{strictly} to the right of the leading entries in rows above.
+        \item Each leading entry is the only nonzero entry in its column
+        \item All zero rows are at the bottom of the matrix
+    \end{enumerate}
+\end{colordefn}
+
+\begin{colorthm}[Existence of RREF Matrix]
+    Suppose $F$ is a field, and $A \in \Mat_{m\times n}(F)$. Then, there exist finitely many elementary matrices $E_1, E_2, \dots E_k \in \Mat_{m \times m}(F)$ such that $R = E_{k} \dots E_2E_1A$ is in RREF.
+    \tcbline
+    \begin {proof}
+        We proceed by induction over $m$. Let $A = (a_{ij})_{m\times n}$ be the entries of $A$. Furthermore, let $a_{i}$ be the $i$th row of $A$.
+        Denote
+        \begin{gather*}
+            S_{ij} = \text{The matrix to swap row $i$ with row $j$} \\
+            M^{i}[c] = \text{The matrix to multiply row $i$ by $c \in F$} \\
+            L^{j}_{i}[c] = \text{The matrix to add $c \in F$ times row $j$ to row $i$}
+        \end{gather*}
+
+        \noindent \textbf{Base Case:} Suppose that $m = 1$. If $A = 0$, it is in RREF. Otherwise, let $i$ be the index of the first nonzero entry to $A$. Then, $M_1[a_{1i}^{-1}]A$ is in RREF, as the first nonzero element is $1$.
+        \vspace{\baselineskip}
+
+        \noindent \textbf{Inductive Step:} Suppose that all matrices with $k$ rows have a RREF. Then, suppose that $A$ has $k+1$ rows. Then, let $A_k$ be the matrix consisting of the first $k$ rows of $A$. Then, there exist a series of elementary matrices $E_1, \dots E_k$ such that the first $k$ rows of $R \equiv E_k \cdots E_1A$ are in RREF, and $r_{k+1} = a_{k+1}$. Now, suppose that $r_k = 0$. Swap row $k$ with row $k+1$ of $R$. By the inductive hypothesis, the first $k$ rows of $R$ can be placed into RREF. Thus, $R$ can be placed in RREF, as the last row will be zero.
+
+        Now, suppose that $r_k \ne 0$. Note that throughout the rest of this proof, $R$ will continously change! Let $\{p_1, \dots p_k\}$ be the indices of the pivot columns of the first $k$ rows of $R$. We can make each of the $r_{k+1, p_j}$ zero without changing the first $k$ rows by subtracting the $j$-th row times the $r_{k+1, p_j}$ from $r_{k+1}$. More pecisely, apply
+
+        $$\prod_{j=1}^{k}L^j_{k+1}[-r_{k+1, p_j}]$$
+        
+        Now, let $\alpha$ be the index of the first nonzero entry of $r_{k+1}$. Apply $M_{k+1}[a^{-1}_{k+1, \alpha}]$ to make the first nonzero element of $r_{k+1}$ equal to $1$. Then, make all other entries in column $\alpha$ equal to zero by subtracting multiples of the last row from each row. Apply
+        $$\prod_{i=1}^k L^{k+1}_{i}[-r_{i\alpha}]$$
+        Observe that the pivot columns of the first $k$ rows remain unchanged, and all rows with leading entry index greater than $\alpha$ remain unchanged. Thus, the first $k$ rows remaind in RREF.
+
+        Finally, suppose that $j$ is the minimum number such that $p_j < \alpha$. Observe that there is no $j$ such that $p_j = \alpha$. If no such $j$ exists, move $r_{k+1}$ to the top of $R$ by applying swap operations repeatedly. If such a $j$ does exist, move $r_{k+1}$ to be the $j+1$st row.
+
+        This places $R$ in RREF.
+    \end{proof}
+\end{colorthm}
+
+\begin{colorthm}[Uniqueness of RREF]
+    Let $F$ be a field, and suppose that $A \in \Mat_{m \times n}(F)$. Then, $A$ has a unique RREF matrix.
+    \tcbline
+
+    \begin{proof} 
+    We show that $\Row(A)$ determines the rows of any RREF of $A$.
+
+    First, observe that if $R$ is the RREF of $A$, then $R = EA$, for some invertible $E \in \Mat_{m\times m}(F)$. Then, imagining elements of $\Row(R)$ and $\Row(A)$ are column vectors, somewhat informally
+    
+    $$\Row(R) = \Col(R^T) = \Col((EA)^T) = \Col(A^TE^T) = \Col(A^T) = \Row(A)$$
+
+    Note that we rely on the fact that right multiplication by an invertible preserved the column space.
+
+    Denote the nonzero rows of $R$ by $R_1, \dots R_r$. We show that the pivot entries of $R$ are determined by the $\Row(A) = \Row(R)$. Now, consider $w \in \Row(R)$. Then,
+    
+    $$w = a_1R_1 + \dots + a_rR_r$$
+
+    Observe that the index of the first nonzero entry of $w$ must be the first $i$ such that $a_i \ne 0$. This is because $R$ is in RREF, so the first nonzero entry of each $R_{i}$ is to the right of the first nonzero entry of all $R_j$ when $j < i$. Also, the first nonzero entry of each $R_i$ is $1$, as it is a pivot entry.
+    
+    Therefore, if $w \in \Row(R)$, then the index of the first nonzero entry of $w$ must be the index of one of the pivot columns. Thus, the set of indices of the pivot columns is the set
+    $$\{\text{Index of first non-zero entry of $w$ } \vert\ w \in \Row(R) = \Row(A)\}$$
+    Therefore, the pivot columns are uniquely determined by the row space of $A$.
+
+    Now, consider the free columns of some $w \in \Row(R)$. Let $w_1, \dots w_n \in F$ be the entries of $w$. Let $\{p_1, \dots, p_r\}$ be the indices of the pivot columns of $R$. Then,
+    $$w = w_{p_1}R_1 + \dots w_{p_r}R_r$$
+
+    This is because only $R_i$ has a nonzero element in column $p_i$ for $1 \le i \le r$. Thus, $R_i$ is the unique element of $\Row(R)$ with a $1$ in index $p_i$, and a zero in all other pivot indices. Therefore, $\Row(R) = \Row(A)$ determines the rows of $R$.
+
+    Therefore, if $R$ is an RREF of $A$, then the rows of $R$ can be uniquely determined from the rowspace of $A$, so $A$ has a unique RREF.
+    \end{proof}
+\end{colorthm}
+
+\begin{colorthm}[RREF Determines Basis of nullspace]
+    Let $F$ be a field and suppose that $A \in \Mat_{m\times n}(F)$. Then, let $R = (r_{ij})_{m\times n}$ be a RREF of $A$. Also, let $c_i$ be the $i$-th column of $r$. Then, let $p_1, \dots p_k$ be the indices of the pivot columns of $R$, and let $f_1, \dots f_{n-k}$ be the indices of the free columns of $R$. Then, define $b_1, \dots b_{n-p}$ by
+    $$b_i \equiv e_{f_i} - \sum_{j=1}^{k}r_{j,f_i}e_{p_j}$$
+    Then, $B \equiv \{b_1, \dots b_{n-p}\}$ is a basis of $\Null(A)$.
+    In other words, each basis vector of the nullspace is the solution if all but one of the free variables are zero.
+    \tcbline
+    \begin{proof}
+        Observe that since $R = EA$ for some invertible $E \in \Mat_{m\times m}(F)$, $\Null(R) = \Null(A)$. Thus, a basis of a nullspace of $R$ is also a basis of the nullspace of $A$.
+
+        Now, we show that $\vspan B = \Null(R)$. Suppose that $x = \left[\begin{smallmatrix}x_1 \\ \dots \\ x_n\end{smallmatrix}\right] \in \Null(R)$. Then,
+        \begin{align*}
+        0 &= Rx = x_1c_1 + \dots + x_nc_n = x_{p_1} c_{p_1} + \dots + x_{p_k}c_{p_k} + x_{f_1}c_{f_1} + \dots + x_{f_{n-k}}c_{f_{n-k}} \\
+        &= x_{p_1} e_{p_1} + \dots + x_{p_k}e_{p_k} + x_{f_1}c_{f_1} + \dots + x_{f_{n-k}}c_{f_{n-k}}
+        \end{align*}
+
+        Thus, for $k \in \BZ^+, \ 1 \le i \le k$,
+        \begin{equation}
+        x_{p_i} = - x_{f_1}r_{(i,f_1)} - \dots - x_{f_{n-k}}r_{(i,f_{n-k})} = -\sum_{j=1}^{n-k}x_{f_j}r_{(i,f_j)}\label{eq:43_1}
+        \end{equation}
+        We have that
+        \begin{align*}
+        x &= \sum_{\alpha=1}^n x_{\alpha} e_{\alpha} = \sum_{j=1}^{n-k}x_{f_j}e_{f_j} + \sum_{i=1}^k x_{p_i}e_{p_i} = \sum_{j=1}^{n-k}x_{f_j}e_{f_j} - \sum_{i=1}^k\sum_{j=1}^{n-k}x_{f_j}r_{(i,f_j)}e_{p_i} \\
+        &= \sum_{j=1}^{n-k}x_{f_j}e_{f_j} - \sum_{j=1}^{n-k}\sum_{i=1}^kx_{f_j}r_{(i,f_j)}e_{p_i} = \sum_{j=1}^{n-k}x_{f_i}\left(e_{f_i} - \sum_{i=1}^kr_{(i,f_j)}e_{p_i}\right) = \sum_{j=1}^{n-k}x_{f_i}b_i
+        \end{align*}
+        Thus, $x \in \vspan B \implies \Null(R) \subseteq \vspan(B)$.
+        
+        Now, we show that $\vspan B \subseteq \Null(R)$ by showing that each of the $b_i$ lie in $\Null(R)$. We have
+        \begin{align*}
+        Rb_i &= R\left(e_{f_i} - \sum_{j=1}^{k}r_{j,f_i}e_{p_j}\right) = Re_{f_i} - \sum_{j=1}^{k}r_{j,f_i}Re_{p_j} = c_{f_i} - \sum_{j=1}^{k}r_{j,f_i}c_{p_j} = c_{f_i} - \sum_{j=1}^{k}r_{j,f_i}e_{j} = \\
+        &= c_{f_i} - c_{f_i} = 0
+        \end{align*}
+        Thus, $\vspan B \subseteq \Null(R)$, so $\vspan B = \Null(R)$.
+
+        Now, we show that $B$ is linearly independent. Consider the equation
+        \begin{equation*}
+        0 = a_1b_1 + \dots + a_{n-p}b_{n-p} = \sum_{i=1}^{n-k}a_i\left(e_{f_i} - \sum_{j=1}^kr_{j,f_i}e_{p_j}\right) = \sum_{i=1}^{n-k}a_ie_{f_i} - \sum_{j=1}^k a_i\sum_{i=1}^{n-k} r_{j,f_i}e_{p_j}
+        \end{equation*}
+        Observe that since none of the $f_i$ are equal to any of the $p_j$, and since each of the $e_i$ are linearly independent each of the $a_i$ must be zero. Thus, $B$ is linearly independent, so $B$ is a basis of $\Null(R) = \Null(A)$.
+    \end{proof}
+\end{colorthm}
+
+\section*{Lecture 14 - 10/19/26}
+
+\begin{colordefn}[Row Space]
+    Suppose $F$ is a field and $A \in \Mat_{m\times n}(F)$. The \textbf{row space} of $A$, denoted $\Row(A)$ is the span of the set of rows of $A$, viewed as vectors in $F^n$.
+\end{colordefn}
+
+\begin{colorthm}[Some properties of Column and row Spaces]
+    Let $F$ be a field. Suppose that $A \in \Mat_{m\times n}(F), P \in \Mat_{m \times m}(F), Q \in \Mat_{n\times n}(F)$ where $P$ and $Q$ are invertible. Then,
+    \begin{enumerate}
+        \item $\Col(A) = \Col(AQ)$
+        \item $\Col(A)$ may not equal $\Col(PA)$
+        \item $\rank(A) = \rank(AQ) = \rank(PA)$
+        \item $\Row(A) = \Col(A^T)$
+        \item $\Row(PA) = \Row(A)$
+    \end{enumerate}
+\end{colorthm}
+
+\begin{colorthm}[Existence of and Uniqueness of solutions to matrix equations]
+    Suppose that $F$ is a field, and $A \in \Mat_{m\times n}(F)$ and $b \in F^m$. Then,
+    \begin{enumerate}
+        \item $Ax = b$ has no solution if and only if the RREF of $[A \vert b]$ has a pivot column in the last column.
+        \item If $Ax = b$ has a solution, then it is unique if and only if the RREF has no non-pivot columns.
+        \item $Ax = b$ has at least two solutions if and only if the RREF has a non-pivot column.
+    \end{enumerate}
+\end{colorthm}
+
+\begin{colorthm}
+Suppose that $F$ is a field, and $A \in \Mat_{n\times n}(F)$. Then, the following conditions are all equivalent:
+\begin{enumerate}
+    \item $Ax = 0$ has a unique solution.
+    \item The RREF of $A$ is the indentiy matrix.
+    \item $A$ is invertible.
+    \item $Ax = b$ has a unique solution.
+\end{enumerate}
+\end{colorthm}
+
+\section*{Lecture 15 - 10/26/26}
+
+\begin{colordefn}[Group]
+    A set $G$ with an operation $\cdot \colon G \times G \to G$ is a group if
+    $\forall x, y, z \in G$,
+    \begin{enumerate}
+        \item \textbf{Associativity}: $(x \cdot y) \cdot z = x \cdot (y \cdot z)$
+        \item $\exists e \in G$ such that $\forall x \in G$, $x \cdot e = e \cdot x = x$
+        \item $\forall x \in G$, $\exists x^{-1} \in G$ such that $x \cdot x^{-1} = x^{-1} \cdot x = e$
+    \end{enumerate}
+\end{colordefn}
+
+\begin{colordefn}[Symmetric Group and $S_n$]
+    If $X$ is a set, then the \textbf{symmetric group} over $X$ is the set of bijections $X \to X$. We define $S_n$ as the symmetric group over the set $\{1, 2, \dots n\}$.
+\end{colordefn}
+
+\begin{colordefn}[Transpositions]
+    A \textbf{transposition} in $S_n$ is an element $\sigma_{ij} \in S_n$ such that $\sigma_{ij}(i) = j$, $\sigma_{ij}(j) = i$ and $\forall k \not \in \{i, j\}\, , \sigma_{ij}(k) = k$.
+    An \textbf{elementary transposition} is a transposition $\sigma_{i,i+1}$ for some $i$.
+\end{colordefn}
+
+\begin{colordefn}[Inversions in a permutation]
+    Suppose that $\sigma \in S_n$. A pair $(\sigma(i), \sigma(j))$ is an \textbf{inversion in $\sigma$} if $i > j$ and $\sigma(i) < \sigma(j)$.
+\end{colordefn}
+
+\begin{colordefn}[Sign of a permuation]
+    Suppose that $\sigma \in S_n$. The \textbf{sign of $\sigma$}, denoted $\sgn(\sigma)$, is $1$ if the number of inversions in $\sigma$ is even and $-1$ if the number of inversions is odd. 
+\end{colordefn}
+
+\begin{colorthm}
+    Suppose $\sigma \in S_n$. Then, there exist $i_1, i_2, \dots i_k \in \{1,2, \dots n\}$ such that
+    $$\sigma = \sigma_{i_1,i_1 + 1} \cdot \sigma_{i_2,i_2 + 1} \cdots \sigma_{i_k,i_k+1}$$
+    Furthermore, $\sgn(\sigma) = (-1)^{k}$.
+\end{colorthm}
+
+\begin{colorthm}[Properties of the sign of a permutation]
+    \begin{enumerate}
+        \item $\sgn(\id) = 1$
+        \item $\sgn(\sigma_{ij}) = -1$
+        \item $\forall \sigma \in S_n$, let $k$ be the number of elementary transpositions in a decomposition of $\sigma$. Then, all decompositions of $\sigma$ in elementary transpositions contain $k$ transpositions. Furthermore, $\sgn(\sigma) = (-1)^k$
+    \end{enumerate}
+\end{colorthm}
+
+\section*{Lecture 16 - 10/28/26}
+
+\begin{colordefn}[Determinant of a Matrix]
+    Suppose $F$ is a field. The \textbf{determinant} is the unique map
+    $$\det\colon \Mat_{n\times n}(F) \to F$$
+    satisfying
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\det I_n = 1$
+        \item $\forall c \in F$ and $i, j$ with $i \ne j$
+        $$\det[v_1 \dots v_j \dots v_i \dots v_n] = \det[v_1 \dots v_j \dots v_i + cv_j \dots v_n]$$
+        \item $\forall c \in F$,
+        $$\det[v_1 \dots cv_i \dots v_n] = c \det [v_1 \dots v_i \dots v_n]$$
+        \item If $\exists i, j$ such that $i \ne j$ and $v_i = v_j$, then
+        $$\det[v_1 \dots v_j \dots v_i \dots v_n] = 0$$
+        \item $$\det[v_1 \dots (v_i + v_i') \dots v_n] = \det[v_1 \dots v_i \dots v_n] + \det[v_1 \dots v_i' \dots v_n]$$
+    \end{enumerate}
+
+\end{colordefn}
+
+\begin{colorthm}[The determinant is well-defined]
+    The determinant is well defined. Furthermore, if $A \in \Mat_{n\times n}(F)$ for some field $F$, then
+    $$\det A = \sum_{\sigma \in S_n}\sgn(\sigma) a_{\sigma(1)1}a_{\sigma(2)2} \cdots a_{\sigma(n)n}$$
+    \tcbline
+    \begin{proof}
+    To show that the determinant is well defined, we must show that the determinant map exists and is unique. We first compute it from the five properties; doing this also proves that it is unique. Next, we show that the determinant map always exists by showing that the map we computed satisfies the 5 properties.
+    
+    Let $F$ be a field. Suppose that $A \in \Mat_{n \times n}(F)$ and $(a_{ij})_{n\times n}$ are the entries of $A$. Also, suppose that the determinant map exists, but is not necessarily unique. 
+    \begin{align}
+    \det A &= \det{\begin{bmatrix}a_{11} & a_{12} & \dots & a_{1n} \\ a_{21} & a_{22} & \dots & a_{2n} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    a_{n1} & a_{n2} & \dots & a_{nn} 
+    \end{bmatrix}} 
+    \overset{(5), (3)}{=} \sum_{i = 1}^n
+    a_{i1}\det{\left[\begin{array}{c : c c c}
+        \multirow{4}{*}{$e_i$} & a_{12} & \dots & a_{1n}\\ 
+        & a_{22} & \dots & a_{2n} \\
+        & \vdots & \ddots & \vdots \\
+        & a_{n2} & \dots & a_{nn}
+    \end{array}\right]} = \notag \\
+    & \overset{(5), (3)}{=} \sum_{i_1 = 1}^n \sum_{i_2 = 1}^n \cdots \sum_{i_n = 1}^n a_{i_1 1} a_{i_2 2} \cdots a_{i_n n}\det[e_{i_1} e_{i_2} \dots e_{i_n}] = \notag \\
+    & \overset{(4)}{=} \sum_{\sigma \in S_n} a_{\sigma(1)1}a_{\sigma(2)2} \cdots a_{\sigma(n)n}\det[e_{\sigma(1)}e_{\sigma(2)}\dots e_{\sigma(n)}] \label{eq:49_1}
+    \end{align}
+
+    To continue this calculation, we must prove (only assuming the existsnce of $\det$):
+    $$\det[v_1 \dots v_i \dots v_j \dots v_n] = - \det[v_1 \dots v_j \dots v_i \dots v_n]$$
+
+    We show this by calculation:
+    \begin{alignat*}{2}
+    0 &\overset{(4)}{=} &&\det[v_1 \dots v_i + v_j \dots v_j + v_i \dots v_n]\\
+     &\overset{(5)}{=} &&\det[v_1 \dots v_i \dots v_i \dots v_n]+ \det[v_1 \dots v_i \dots v_j \dots v_n] + \\ 
+     &+ &&\det[v_1 \dots v_j \dots v_i \dots v_n] + \det[v_1 \dots v_j \dots v_j \dots v_n] = \\
+     &\overset{(4)}{=} && \det[v_1 \dots v_i \dots v_j \dots v_n] + \det[v_1 \dots v_j \dots v_i \dots v_n]
+    \end{alignat*}
+
+    Next, we observe that this implies that if $\sigma \in S_n$, then
+    \begin{equation}
+    \det[v_{\sigma(1)} v_{\sigma(2)} \dots v_{\sigma(n)}] = \sgn(\sigma) \det[v_1 v_2 \dots v_n] \label{eq:49_2}
+    \end{equation}
+
+    Thus, applying equation \eqref{eq:49_2} to \eqref{eq:49_1} yields
+    \begin{align*}
+    \det A &= \sum_{\sigma \in S_n} a_{\sigma(1)1}a_{\sigma(2)2} \cdots a_{\sigma(n)n}\det[e_{\sigma(1)}e_{\sigma(2)}\dots e_{\sigma(n)}] = \\
+    &= \sum_{\sigma \in S_n} a_{\sigma(1)1}a_{\sigma(2)2} \cdots a_{\sigma(n)n}\sgn(\sigma)\det I_n = \sum_{\sigma \in S_n}\sgn(\sigma) a_{\sigma(1)1}a_{\sigma(2)2} \cdots a_{\sigma(n)n}
+    \end{align*}
+
+    Therefore, we have computed the determinant and shown that the determinant is unique (if it exists). Now, we show that it does in fact exist. We show that the map we just calculated satisfies the 5 properties, (not in order). 
+    \begin{itemize}
+        \item[(1)] If $A = I_n$, then $a_{ij} = 1$ if $i = j$ and $0$ otherwise. Thus, all the terms for which $\sigma \ne \id$ are zero. Thus,
+        $$\det I_n = \sgn(\id) = 1$$
+        \item[(4)] If $A = [1 \dots v_i \dots v_i \dots v_n]$, then
+        \begin{align*}
+            \det A &= \sum_{\sigma \in S_n}^n \sgn(\sigma) a_{\sigma(1)1} \cdots a_{\sigma(i)i} \cdots a_{\sigma(j)i} \cdots a_{\sigma(n)n} \\ 
+            &= \sum_{\substack{\sigma \in S_n\\ \sgn(\sigma) = 1}} a_{\sigma(1)1} \cdots a_{\sigma(i)i} \cdots a_{\sigma(j)i} \cdots a_{\sigma(n)n} - \sum_{\substack{\sigma \in S_n\\ \sgn(\sigma) = -1}} a_{\sigma(1)1} \cdots a_{\sigma(i)i} \cdots a_{\sigma(j)i} \cdots a_{\sigma(n)n}
+        \end{align*}
+        Observe that if $\sigma \in S_n$ is even, then $\sigma_{ij}\sigma$ is odd. In fact, (shown on PSET 8) every even permutation can be written uniquely as $\sigma_{ij}$ times an odd permutation. Therefore, the sum over the set of odd permutations is equivalent to the sum of even permutations multiplied by $\sigma_{ij}$
+        Thus,
+        \begin{alignat*}{2}
+            \det A &= \sum_{\substack{\sigma \in S_n\\ \sgn(\sigma) = 1}} && a_{\sigma(1)1} \cdots a_{\sigma(i)i} \cdots a_{\sigma(j)i} \cdots a_{\sigma(n)n} \\ 
+            &{} &&- a_{(\sigma_{ij} \circ \sigma)(1)1} \cdots a_{(\sigma_{ij} \circ \sigma)(i)i} \cdots a_{(\sigma_{ij} \circ \sigma)(j)i} \cdots a_{(\sigma_{ij} \circ \sigma)(n)n} = \\
+            &=  \sum_{\substack{\sigma \in S_n\\ \sgn(\sigma) = 1}} && a_{\sigma(1)1} \cdots a_{\sigma(i)i} \cdots a_{\sigma(j)i} \cdots a_{\sigma(n)n} - a_{\sigma(1)1} \cdots a_{\sigma(j)i} \cdots a_{\sigma(i)i} \cdots a_{\sigma(n)n} = 0 
+        \end{alignat*}
+
+        \item[(2)] If $A = [v_1 \dots v_j \dots v_i \dots v_n]$, and $A' = [v_1 \dots v_j \dots v_i + cv_j \dots v_n]$ for some $c \in F$, then
+        \begin{align*}
+        \det A' &= \sum_{\sigma \in S_n}\sgn(\sigma) a_{\sigma(1)1}\cdots (a_{\sigma(i)i} + ca_{\sigma(i)j})\cdots a_{\sigma(n)n} = \\
+            &= \sum_{\sigma \in S_n}\sgn(\sigma)a_{\sigma(1)1} \cdots a_{\sigma(i)i} \cdots a_{\sigma(n)n} + c  \sum_{\sigma \in S_n}^n \sgn(\sigma) a_{\sigma(1)1} \cdots a_{\sigma(i)j} \cdots a_{\sigma(n)n} = \\
+            &= \det A + c \det[v_1 \dots v_j \dots v_j \dots v_n] = \det A
+        \end{align*}
+        \item[(3)] If $A = [v_1 \dots v_i \dots v_n]$ and $A' =A = [v_1 \dots cv_i \dots v_n]$ for some $c \in F$, then
+        \begin{align*}
+            \det A' &= \sum_{\sigma \in S_n}^n \sgn(\sigma) a_{\sigma(1)1}\cdots ca_{\sigma(i)i} \cdots a_{\sigma(n)n}\\ &= c \sum_{\sigma \in S_n}^n \sgn(\sigma) a_{\sigma(1)1}\cdots a_{\sigma(i)i} \cdots a_{\sigma(n)n} = c \det A
+        \end{align*}
+        \item[(5)] If $A = [v_1 \dots v_i \dots v_n]$ and $B = [v_1 \dots v_i' \dots v_n]$ and $A' = [v_1 \dots v_i + v_i' \dots v_n]$, then
+        \begin{align*}
+            \det A' &= \sum_{\sigma \in S_n}^n \sgn(\sigma) a_{\sigma(1)1}\cdots (a_{\sigma(i)i} + b_{\sigma(i)i}) \cdots a_{\sigma(n)n} = \\
+            &= \sum_{\sigma \in S_n}^n \sgn(\sigma) a_{\sigma(1)1}\cdots a_{\sigma(i)i} \cdots a_{\sigma(n)n} + \sgn(\sigma)a_{\sigma(1)1}\cdots b_{\sigma(i)i} \cdots a_{\sigma(n)n} = \det A + \det B
+        \end{align*}
+    \end{itemize}
+    \end{proof}   
+\end{colorthm}
+
+\begin{colorthm}[Determinant of the transpose]
+    Let $F$ be a field and suppose $A \in \Mat_{n\times n}(F)$. Then,
+    $$\det A = \det A^T$$
+    \tcbline
+    \begin{proof}
+        Suppose that the entries of $A$ are $(a_{ij})_{n\times n}$, and the entries of $A^T$ are $(a^T_{ij})_{n\times n}$. Then,
+        \begin{equation}\det A^T =  \sum_{\sigma \in S_n} \sgn(\sigma)a^T_{\sigma(1)1}a^T_{\sigma(2)2} \cdots a^T_{\sigma(n)n} = \sum_{\sigma \in S_n}\sgn(\sigma) a_{1 \sigma(1)}a_{2 \sigma(2)}\cdots a_{n \sigma(n)}\label{eq:50_1}\end{equation}
+
+        For some $\sigma \in S_n$, consider the product
+        $$a_{1\sigma(1)}a_{2\sigma(2)} \cdots a_{n\sigma(n)} = \prod_{k=1}^n a_{k\sigma(k)}$$
+        Observe that for some $k$,
+        $$(k, \sigma(k)) = (\sigma^{-1}(\sigma(k)), \sigma(k))$$
+        Thus, we have
+        $$\prod_{k=1}^n a_{k\sigma(k)} = \prod_{k=1}^n a_{\sigma^{-1}(\sigma(k)), \sigma(k)}$$
+        Since $\sigma^{-1}\colon \{1, \dots n\} \to \{1, \dots n\}$ is bijective, we can swap the sum over $k$ from $1$ to $n$ with a sum over $v = \sigma(k)$ from $1$ to $n$. Thus, we have
+        $$\prod_{k=1}^n a_{k\sigma(k)} = \prod_{v=1}^n a_{\sigma^{-1}(v)v}$$
+        Plugging this back into equation \eqref{eq:50_1} yields
+        \begin{equation}
+        \det A^T = \sum_{\sigma \in S_n}\sgn(\sigma) a_{\sigma^{-1}(1)1}a_{\sigma^{-1}(2)2}\cdots a_{n \sigma^{-1}(n)n} \label{eq:50_2}
+        \end{equation}
+        Observe that summing over all permuation inverses is equivalent to summing over all permutations. Thus, changing variable names such that $\tau = \sigma^{-1}$, 
+        $$\det A^T = \sum_{\tau \in S_n}\sgn(\tau^{-1})a_{\tau(1)a}a_{\tau(2)2} \cdots a_{\tau(n)n}$$
+        But, since $\sgn(\tau ^{-1}) = \sgn(\tau)$, we have
+        $$\det A^T = \sum_{\tau \in S_n}\sgn(\tau)a_{\tau(1)a}a_{\tau(2)2} \cdots a_{\tau(n)n} = \det A$$
+    \end{proof}
+\end{colorthm}
+
+\begin{colorthm}
+    Let $F$ be a field, and suppose that $A \in \Mat_{n\times n}(F)$, $B \in \Mat_{m\times m}(F)$. Then,
+    $$\det \begin{bmatrix}A & * \\ 0 & B\end{bmatrix}_{(n + m) \times (n +m)} = \det A \det B$$
+    \tcbline
+    \begin{proof}
+        Let $(c_{ij})_{(n + m) \times (n +m)}$ be the entries of $\left[\begin{smallmatrix}A & * \\ 0 & B\end{smallmatrix}\right]$. 
+        Then,
+        \begin{equation}  
+        \det \begin{bmatrix}A & * \\ 0 & B\end{bmatrix} = \sum_{\sigma \in S_{n+m}} \sgn(\sigma)c_{\sigma(1)1}c_{\sigma(2)2}\cdots c_{\sigma(n+m)(n+m)} \label{eq:51_1}
+        \end{equation}
+        Observe that
+        \begin{equation}
+        c_{ij} = \begin{cases}
+        a_{ij} \quad &\text{ if $i, j \le n$} \\
+        0 \quad &\text{ if $j \le n$ and $i > n$} \\
+        * \quad &\text{ if $j < n$ and $i \le n$} \\
+        b_{i - n, j-n} &\text{ if $i, j > n$}
+        \end{cases} \label{eq:51_2}
+        \end{equation}
+        Consider the set
+        $$S'_{n+m} = \left\{\sigma \in S_n \, \vert \, \{\sigma(n+1), \sigma(n+1), \dots \sigma(n +m)\} = \{n+1, n+2, \dots n+m\}\right\}$$
+        Now, suppose that $\tau \in S_{n+m} \setminus S'_{n+m}$. Then,there must exist some $j \le n$ such that $n+1 \le \tau(j) \le n+m$. Then, from equation \eqref{eq:51_2}, we must have that
+        $$c_{\tau(j)j} = 0 \implies c_{\tau(1)1}c_{\tau(2)2}\cdots c_{\tau(n+m)(n+m)} = 0$$
+        Therefore, equation \eqref{eq:51_1} becomes
+        \begin{align*}
+            \det \begin{bmatrix}A & * \\ 0 & B\end{bmatrix} &=  \begin{multlined}[t]
+            \sum_{\sigma \in S'_{n+m}} \sgn(\sigma)c_{\sigma(1)1}c_{\sigma(2)2}\cdots c_{\sigma(n+m)(n+m)}
+            \\ 
+            + \sum_{\tau \in S_{n+m} \setminus S'_{n+m}} \sgn(\tau)c_{\sigma(1)1}c_{\tau(2)2}\cdots c_{\tau(n+m)(n+m)} = 
+            \end{multlined}\\
+            &= \sum_{\sigma \in S'_{n+m}} \sgn(\sigma)c_{\sigma(1)1}\cdots c_{\sigma(n)n} c_{\sigma(n+1)(n+1)} \cdots c_{\sigma(n+m)(n+m)} + 0 = \\
+            &= \sum_{\sigma \in S'_{n+m}}\sgn(\sigma)a_{\sigma(1)1} \cdots a_{\sigma(n)n} b_{(\sigma(n+1) - n)1} \cdots b_{\sigma(n+m) - n,m}
+        \end{align*}
+        Now, for some $\sigma$, define the permutations
+        \begin{gather*}
+            \sigma_1 \equiv \sigma \vert_{1, 2, \dots n} \in S_n \\
+            \sigma_2 \equiv (k \mapsto  k - n) \circ \sigma \circ (k \mapsto k+n) \in S_m
+        \end{gather*}
+        Then,
+        \begin{align*}
+            b_{(\sigma(n+1)-n)1} &= b_{\sigma_2(1)1} \\
+            b_{(\sigma(n+2)-n)2} &= b_{\sigma_2(2)2} \\
+            \vdots \\
+            b_{(\sigma(n+m) - n)m} &= b_{\sigma_2(m)m}
+        \end{align*}
+        Furthermore, observe that $\sgn(\sigma) = \sgn(\sigma_1)\sgn(\sigma_2)$
+        \begin{align*}
+            \det \begin{bmatrix}A & * \\ 0 & B\end{bmatrix} &= \sum_{\sigma \in S'_{n+m}} \sgn(\sigma_1)\sgn(\sigma(2))a_{\sigma_2(1)1} \cdots a_{\sigma_2(n)n} b_{\sigma_2(1)1} \cdots b_{\sigma_2(m)m} = \\
+            &= \sum_{\sigma_1 \in S_n}\sum_{\sigma_2 \in S_m}\sgn(\sigma_1)\sgn(\sigma(2))a_{\sigma_2(1)1} \cdots a_{\sigma_2(n)n} b_{\sigma_2(1)1} \cdots b_{\sigma_2(m)m} = \\
+            &= \det A \det B
+        \end{align*}
+        Note that we can split the sum over $S'_{n+m}$ into a sum over $S_n$ and a sum over $S_m$ because the following map is bijective:
+        \begin{alignat*}{3}
+            &S_n \times S_m &&\to \quad &&S'_{n+m} \\
+            &(\sigma_1, \sigma_2) &&\mapsto &&
+            \left(i \mapsto \begin{cases}
+                \sigma_1(i) \quad &\text{if $1 \le i \le n$} \\
+                n + \sigma_2(i - n) \quad &\text{if $n+ 1\le i \le m$}
+            \end{cases}\right)
+        \end{alignat*}
+        In simpler terms, each permutation in $S'_{n+m}$ is a product of a permutation applied to the first $n$ elements and a permutation applied to the last $m$ elements. Each pair of permutations in $S_n \times S_m$ corresponds to exactly one element in $S'_{n \times m}$. 
+    \end{proof}
+\end{colorthm}
+
+\section*{Lecture 17 - 11/2/26}
+
+\begin{colorthm}
+    Let $F$ be a field, and suppose that $A, B, C, B, E, F, G, H$ are matrices over $F$ with dimensions specified below. Then,
+    $$\begin{bmatrix}
+        A_{m\times k}&B_{m \times \ell} \\ C_{n \times k}&D_{n \times \ell}
+    \end{bmatrix}\begin{bmatrix}E_{k \times p}&F_{k \times q}\\G_{\ell\times p}&H_{e\times q}\end{bmatrix} = \begin{bmatrix}
+        AE + BG & AF + BH \\
+        CE + DG & CF + DH
+    \end{bmatrix}$$
+\end{colorthm}
+
+\begin{colorthm}[Determinant of a product]
+    Suppose that $A, B \in \Mat_{n\times n}(F)$. Then,
+    $$\det(AB) = \det A \det B$$
+    \tcbline
+    From the invariability of the determinant under transposition and from theorem 51, we have
+    $$\det \begin{bmatrix}A&0\\I&B\end{bmatrix} = \det\begin{bmatrix}A^T&I\\0&B^T\end{bmatrix} = \det A^T \det B^T = \det A \det B$$
+
+    Now, consider the determinant of the product
+    $$\det\left(\begin{bmatrix}I & -A \\ 0&I\end{bmatrix}\begin{bmatrix}A& 0 \\I&B\end{bmatrix}\right) = \det\begin{bmatrix}0& -AB\\I & B\end{bmatrix}$$
+
+    Observe that the matrix $\left[\begin{smallmatrix}I & -A \\ 0&I\end{smallmatrix}\right]$ is the product of $n^2$-many scaled row addition elementary matrices. We know that the ``row-version" of the determinant definition is equivalent to the ``column version" because $\det A^T = \det A$. Thus, since the determinant is invariant under scaled column addition, it must also be invariant under scaled row addition. Therefore, the determinant is invariant under application of the matrix $\left[\begin{smallmatrix}I & -A \\ 0&I\end{smallmatrix}\right]$.Therefore, we have
+    \begin{align*}
+    \det A \det B &= \det\begin{bmatrix}A& 0 \\I&B\end{bmatrix} = \det\left(\begin{bmatrix}I & -A \\ 0&I\end{bmatrix}\begin{bmatrix}A& 0 \\I&B\end{bmatrix}\right) =  \det\begin{bmatrix}0& -AB\\I & B\end{bmatrix} = \\
+    &= (-1)^n\det\begin{bmatrix}-AB&0\\B&I\end{bmatrix} =  (-1)^n(-1^n)\det\begin{bmatrix}AB&0\\-B&I\end{bmatrix} = \det\begin{bmatrix}AB&0\\-B&I\end{bmatrix} = \\&=
+    det\begin{bmatrix} (AB)^T & -B^T \\ 0 & I \end{bmatrix} = \det\left[(AB)^T\right]\det I = \det(AB)
+    \end{align*}
+\end{colorthm}
+
+\begin{colorthm}[Determinants by expansion]
+    Let $F$ be a field and suppose $A = (a_{ij}) \in \Mat_{n\times n}(F)$. Define $A_{ij} \in \Mat_{n-1 \times n-1}(F)$ as the matrix $A$ with the $i$th row and and $j$th column removed. Then, if $j$ is fixed
+    $$\det A = \sum_{i=1}^n (-1)^{i+j}a_{ij}\det A_{ij}$$
+    Similarly, if $i$ is fixed,
+    $$\det A = \sum_{j =1}^n(-1)^{i+j}a_{ij}\det A_{ij}$$
+\end{colorthm}
+
+\begin{colordefn}[Classic Adjoint]
+    Let $F$ be a field and suppose $A = (a_{ij}) \in \Mat_{n \times n}(F)$. The \textbf{classical adjoint} of $A$ is
+    $$A^* \equiv (a^*_{ij})_{n \times n} = (-1)^{j+i}\det A_{ji}$$
+    Note that $j$ and $i$ are flipped. It seems that this would correspond more closely to $A^T$; however, defining $A^*$ this way makes the product $A^*A$ very nice.
+\end{colordefn}
+
+\begin{colorthm}
+    Let $F$ be a field and suppose $A = (a_{ij}) \in \Mat_{n \times n}(F)$. Then,
+    $$A^* A = \det (A)I = AA^*$$
+    \tcbline
+    \begin{proof}
+        Let $a^*_{ij}$ be the entries of $A^*$. Then,
+        The $(i, j)$-th entry of $A^*A$ is
+        $$\sum_{k=1}^n a^*_{ik} a_{kj} = \sum_{k=1}^n \left((-1)^{k + i}\det A_{ki}\right) a_{kj} = 
+        \begin{cases}
+        \det A &\text{ if $i = j$} \\
+        0 &\text{ if $i \ne j$}
+        \end{cases}
+        $$
+        Observe that the expanded sum is precisely the formula for the determinant of $A$ if column $j$ was replaced with column $i$ (traversing down column $j$). Since the determinant of a matrix with repeated columns is $0$, this expression equal $0$ when $i \ne j$.
+        Similarly, the $(i, j)$-th entry of $AA^*$ looks like the determinant of $A$ with row $j$ replaced by row $i$, traversing down row $j$:
+        $$\sum_{k=1}^na_{ik}a^*_{kj} = \sum_{k=1}^na_{ik} \left((-1)^{k+j}\det A_{jk}\right) = \begin{cases}
+        \det A &\text{ if $i = j$} \\
+        0 &\text{ if $i \ne j$}
+        \end{cases}$$
+        Thus, 
+        $$A^* A = \det (A)I = AA^*$$
+    \end{proof}
+\end{colorthm}
+
+\begin{colorthm}[Dependece of invertibility on determinant]
+    Let $F$ be a field. Then, $A \in \Mat_{n \times n}(F)$ is invertible if and only if $\det A \ne 0$. Furthermore,
+    $$A^{-1} = (\det A)^{-1}A^*$$
+    where $A^*$ is the classical adjoint of $A$.
+\end{colorthm}
+
+\section*{Lecture 18 - 11/4/26}
+
+\begin{colordefn}[Diagnolizability]
+    Let $F$ be a field, $V$ be a finite-dimenstional vector space over $F$, and $T \colon V \to V$ a linear transformation. Then, $T$ is \textbf{diagnolizable} if there exists a basis of $V$, denoted $\{v_1, v_2, \dots v_n\}$, and constants $\lambda_1, \lambda_2, \dots \lambda_n \in F$ such that
+    $$T(v_j) = \lambda_j v_j \quad \forall 1 \le j \le n $$
+
+    Similarly, a matrix $A \in \Mat_{n\times n}(F)$ is \textbf{diagonalizable} if there exists an invertible matrix $P \in \Mat_{n \times n}(F)$ such that
+    $$PAP^{1} = \begin{bmatrix}\lambda_1 & & & \\ & \lambda_2 & & \\ & & \ddots & \\ & & & \lambda_n \end{bmatrix}$$
+    for some $\lambda_1, \lambda_2, \dots \lambda_n \in F^n$.
+\end{colordefn}
+
+\begin{colordefn}[Eigenvalues \& Eigenvectors]
+    Let $F$ be a field, $V$ be a finite-dimenstional vector space over $F$, and $T \colon V \to V$ a linear transformation. We calle $\lambda \in F$ an \textbf{eigenvalue of $T$} if there exists a vector $v \in V \setminus \{0\}$ such that $T(v) = \lambda v$. Furthermore, we call any such $v$ an \textbf{eigenvector associated to $\lambda$}, or, more commonly, a $\lambda$-eigenvector.
+
+    Furthermore, if $A \in \Mat_{n\times n}(F)$, we say $\lambda$ is an \textbf{eigenvalue of $A$} if it is an eigenvalue of the linear transformation $v \mapsto Av$. We say $v \in F^n \setminus \{0\}$ is a \textbf{$\lambda$-eigenvector} of $A$ if it is a $\lambda$-eigenvector of $v \mapsto Av$.
+\end{colordefn}
+
+\begin{colorthm}
+    Let $F$ be a field, and $A \in \Mat_{n\times n}(F)$. Then, $\lambda \in F$ is an eigenvalue of $A$ if and only if
+    $$\det(\lambda I_n - A) = 0$$
+    \tcbline
+    \begin{proof}
+        By definition, $\lambda$ is an eigenvalue of $A$ if
+        $Av = \lambda v$ for some nonzero $v \in F^n$. We have
+        \begin{align*}
+            &\iff \exists v \in F^n \setminus \{0\}, \ Av = \lambda v \\
+            &\iff \exists v \in F^n \setminus \{0\}, \ (\lambda I_n - A)v = 0 \\
+            &\iff \nullity(\lambda I_n - A) \ge 1 \\
+            &\iff \lambda I_n - A \text{ is non-invertible } \\
+            &\iff \det(\lambda I_n - A)
+        \end{align*}
+    \end{proof}
+\end{colorthm}
+
+\begin{colorthm}
+     Let $F$ be a field, and $A \in \Mat_{n\times n}(F)$. Then, $\det(\lambda I - A)$ is a monic polynomial in $F[\lambda]$ of degree $n$.
+     \tcbline
+     \begin{proof}
+        Let $(a_{ij})_{n\times n}$ be the entries of $A$. Then,
+        \begin{align*}\det(\lambda I - A) &= \det\begin{bmatrix}
+            \lambda - a_{11} & -a_{12} & \dots & -a_{1n} \\
+            -a_{21} & \lambda - a_{22} & \dots & - a_{2n} \\
+            \vdots & \vdots & \ddots & \vdots \\
+            -a_{n1} & -a_{n2} & \dots & \lambda - a_{nn}
+        \end{bmatrix} = \\
+        &= (\lambda - a_{11})(\lambda - a_{22})\cdots(\lambda - a_{nn}) + \text{lower-order terms}
+    \end{align*}
+     \end{proof}
+\end{colorthm}
+
+\begin{colordefn}[Characteristic polynomial]
+    Let $F$ be a field, $V$ be a finite-dimenstional vector space over $F$, $T \colon V \to V$ a linear transformation, and $A \in \Mat_{n\times n}(F)$ be a matrix associated to $T$. We call
+    $$C_T(\lambda) \equiv C_A(\lambda) \equiv \det(\lambda I - A) \in F[\lambda]$$
+    the \textbf{characteristic polynomial of $T$ and $A$}.
+\end{colordefn}
+
+\begin{colorthm}[The characteristic polynomial is well defined]
+    Let $F$ be a field, $V$ be a finite-dimenstional vector space over $F$, $T \colon V \to V$ a linear transformation. Let $A, B$ be matrices associated to $T$ with respect to two different bases. Then,
+    $$C_B(\lambda) = C_A(\lambda)$$
+    \tcbline
+    \begin{proof}
+        There exists some inverstible $P \in \Mat_{n\times n}(F)$ such that $B = P^{-1}AP$. Thus,
+        \begin{align*}
+            C_B(\lambda) &= \det(\lambda I - B) = \det(\lambda I - P^{-1}AP) = \det(\lambda P^{-1}IP - P^{-1}AP) = \\ &= \det(P^{-1} (\lambda IP) - P^{-1}(AP)) = \det(P^{-1}(\lambda IP - AP)) = \det(P^{-1}(\lambda I - A)P) = \\ &= \det(P^{-1})\det(\lambda I - A)\det(P) = \det(P^{-1}P)C_A(\lambda) = C_A(\lambda)
+        \end{align*}
+    \end{proof} 
+\end{colorthm}
+
+\begin{colorthm}[Determinant of Vandermonde Matrix]
+    Let $F$ be a field. Suppose that $x_1, x_2, \dots x_n \in F$. Then, let 
+    $$V \equiv \begin{bmatrix}
+            1 & x_1 & x_1^2 & \dots & x_1^{n-1} \\
+            1 & x_2 & x_2^2 & \dots & x_2^{n-1} \\
+            \vdots & \vdots & \vdots & & \vdots \\
+            1 & x_n & x_n^2 & \dots & x_n^{n-1}
+        \end{bmatrix}$$
+    Be the \textbf{Vandermonde} matrix for $\{x_1, \dots x_n\}$. Then,
+    $$\det V = \prod_{1 \le i < j \le n} (x_j - x_i)$$
+    \tcbline
+    \begin{proof}
+        We proceed by induction over $k$. Denote by $V_k$ the Vandermonde matrix for the first $k$ $x$-values.
+
+        \noindent \textbf{Base Case:} $k = 1$. Then,
+        $$\det V_1 = \det [1] = 1$$
+
+        \noindent \textbf{Inductive Step:} Suppose that the determinant of any $k \times k$ Vandermonde matrix satisfies the formula. Then, we have,
+        $$\det V_{k+1} = \det \begin{bmatrix}
+            1 & x_1 & x_1^2 & \dots & x_1^k \\
+            1 & x_2 & x_2^2 & \dots & x_2^k \\
+            1 & x_3 & x_3^2 & \dots & x_3^k \\
+            \vdots & \vdots & \vdots & & \vdots \\
+            1 & x_{k+1} & x_{k+1}^2 & \dots & x_{k+1}^k
+        \end{bmatrix}$$
+        Substracting $x_1$ times column $i$ from column $i + 1$ for $i = k, k-1, \dots 1$ does not change the determinant of the matrix. Thus,
+        \begin{align*}
+            \det V_{k+1} &= \det \begin{bmatrix}
+            1 & 0 & 0 & \dots & 0 \\
+            1 & x_2 - x_1 & x_2(x_2 - x_1) & \dots & x_2^{k-1}(x_2 - x_1) \\
+            1& x_3 - x_1 & x_3(x_2 - x_1) & \dots & x_3^{k-1}(x_2 - x_1)  \\
+            \vdots & \vdots & \vdots & & \vdots \\
+            1 & x_{k+1} - x_1 & x_{k+1}(x_{k+1} - x_1) & \dots & x_{k+1}^{k-1}(x_{k+1} - x_1)
+        \end{bmatrix} = \\
+        &\overset{(A)}{=}
+         \det \begin{bmatrix}
+            x_2 - x_1 & x_2(x_2 - x_1) & \dots & x_2^{k-1}(x_2 - x_1) \\
+            x_3 - x_1 & x_3(x_2 - x_1) & \dots & x_3^{k-1}(x_2 - x_1)  \\
+            \vdots & \vdots & & \vdots \\
+            x_{k+1} - x_1 & x_{k+1}(x_{k+1} - x_1) & \dots & x_{k+1}^{k-1}(x_{k+1} - x_1)
+        \end{bmatrix} = \\
+        &\overset{(B)}{=} \left(\prod_{m=2}^{k+1}(x_m-x_1)\right) \det \begin{bmatrix}
+            1 & x_2 & \dots & x_2 \\
+            1 & x_3 & \dots & x_3^{k-1}\\
+            \vdots & \vdots & & \vdots \\
+            1 & x_{k+1} & \dots & x_{k+1}^{k-1}
+        \end{bmatrix} = \\
+        &\overset{(C)}{=} \left(\prod_{m=2}^{k+1}(x_m-x_1)\right)\left(\prod_{2 \le i < j \le k+1}(x_i - x_j)\right) = \prod_{2 \le i < j \le k+1}(x_i - x_j)
+        \end{align*}
+        The reasoning behind each transition is
+        \begin{enumerate}[label=(\Alph*)]
+            \item Cofactor expansion along the first row
+            \item The ``row version'' of property (3) of the determinant
+            \item The inductive hypothesis: the determinant in this step is the Vandermonde matrix of $x_2, x_3, \dots x_{k+1}$
+        \end{enumerate}
+        
+    \end{proof}
+    
+\end{colorthm}
+
+\begin{colorthm}[Eigenvectors are linearly independent]
+    If $\lambda_1, \lambda_2, \dots \lambda_k \in F$ are pairwise distinct eigenvalues of $T$ and $\forall 1 \le j \le k$, $v_j$ is a $\lambda_j$-eigenvector. Then, $\{v_1, v_2, \dots v_k\}$ is linearly independent.
+    \tcbline
+    \begin{proof}
+        This proof is quite tricky, and not all that intuitive!
+        Suppose that for some $a_1, \dots a_k \in F$
+        $$a_1v_1 + \dots + a_kv_k = 0 \implies a_1T(v_1) + \dots + a_kT(v_k) = a_1\lambda_1 v_1 + \dots + a_k \lambda_k v_k = 0$$
+        Thus, by repatedly applying $T$, we have
+        \begin{alignat*}{4}
+            &a_1v_1 + &&\dots\  &&+  a_kv_k &&= 0 \\
+            &a_1\lambda_1v_1 + &&\dots  && + a_k\lambda_kv_k && = 0 \\
+            & &&\dots && & \\
+            &a_1\lambda_1^{k-1}v_1 + &&\dots &&+ a_k\lambda_k^{k-1}v_k && = 0
+        \end{alignat*}
+
+        Note that this system of equations corresponds to the matrix equation (to be completely formal, we must reaplace each $v_i$ with its coordinates with respect to some basis)
+        $$[a_1v_1\ a_2v_2\ \dots a_kv_k]\begin{bmatrix}
+            1 & \lambda_{1} & \lambda_{1}^2 & \dots & \lambda_{1}^{k-1} \\
+            1 & \lambda_{2} & \lambda_{2}^2 & \dots & \lambda_{2}^{k-1} \\
+            \vdots & \vdots & \vdots & & \vdots \\
+            1 & \lambda_{k} & \lambda_{k}^2 & \dots & \lambda_{k}^{k-1}
+        \end{bmatrix} = [0\ 0\ \dots 0]$$
+        The middle matrix is called a \textbf{Vandermonde matrix}.
+        Therefore, if we show that this matrix is invertible, then we can show that each of the $a_i$ equals $0$. By theorem 60, the determinant of this Vandermonde matrix is
+        $$\prod_{1 \le i < j \le k}(\lambda_j - \lambda_i)$$
+        This equal zero if and only if there exists $i, j$, $i \ne j$ such that $\lambda_i = \lambda_j$. However, the $\lambda_i$ are pairwise distinct, so the determinant is nonzero, so the matrix is invertible.
+
+        Thus, each of the $a_i$ are zero, so $\{v_1, v_2, \dots v_n\}$ is linearly independent.
+    \end{proof}
+    
+\end{colorthm}
+
+\section*{Lecture 19 - 11/9/26}
+
+\begin{colordefn}[Eigenspace]
+    Let $F$ be a field, $V$ be a finite-dimenstional vector space over $F$, and $T \colon V \to V$ a linear transformation. Then, if $\lambda$ is an eigenvalue of $T$, we call
+    $$V_{\lambda} \equiv \{v \in V\, \vert \, T(v) = \lambda v\}$$
+    the \textbf{$\lambda$-eigenspace} of $T$.
+    Observe that 
+    $$V_{\lambda} = \ker(\lambda \id_V - T)$$
+
+    We define the $\lambda$-eigenspace of a matrix $A \in \Mat_{n\times n}(F)$ as the $\lambda$-eigenspace of $x \mapsto Ax$.
+\end{colordefn}
+
+\begin{colorthm}[Restated linear independence of eigenvectors]
+    Let $F$ be a field, $V$ be a finite-dimenstional vector space over $F$, and $T \colon V \to V$ a linear transformation. Suppose $\lambda_1, \lambda_2, \dots \lambda_k \in F$ are pairwise distinct eigenvalues of $T$. Then, if $\forall 1 \le j \le k, \ v_j \in V_{\lambda_j}$,
+    $$v_1 + v_2 + \dots + v_k = 0$$
+    implies that each of the $v_j$ are zero.
+\end{colorthm}
+
+\begin{colordefn}[Splitting Polynomial]
+    Let $F$ be a field, and $f(x) \in F[x]$. We say that $f$ \textbf{splits} if $\exists a_0, a_1, a_2, \dots a_n \in F$ such that 
+    $$f(x) = a_0(x-a_1)(x-a_2) \cdots (x-a_n)$$
+\end{colordefn}
+
+\begin{colorthm}[Charesteristic Polynomial of diagnolizable linear transformation]
+    Let $F$ be a field, $V$ be a finite-dimenstional vector space over $F$, and $T \colon V \to V$ a linear transformation. If the characteristic polynomial $C_T(\lambda)$ splits and all of its roots are distinct, then $T$ is diagnolizable.
+    \tcbline
+    \begin{proof}
+        The characteristic polynomial of $T$ is of degree $\dim V$ and therefore has $\dim V$ roots. Then, each root $\lambda_i$ of $C_T(\lambda)$ is a distinct eigenvalue of $T$. Thus, if we choose $v_i \in V_{\lambda_{i}} \setminus \{0\}$ for all $i$, the set $\{v_1, \dots v_n\}$ is a basis of $V$ that satisfies the diagnolization condition.
+    \end{proof}
+\end{colorthm}
+
+\begin{colorthm}
+     Let $F$ be a field, $V$ be a finite-dimenstional vector space over $F$, and $T \colon V \to V$ a linear transformation. If $\lambda_1, \lambda_2, \dots \lambda_k \in F$ are distinct eigenvalues of $T$ and
+     $$S_j = \{v_{i1}, v_{i2}, \dots, v_{jn_j}\} \subseteq V_{\lambda_{j}}$$
+     is linearly independent for $1 \le j \le k$, then
+     $$S_1 \cup S_2 \cup \dots \cup S_k$$
+     is linearly independent.
+     \tcbline
+     \begin{proof}
+        Suppose that
+        $$\sum_{j=1}^k\sum_{i = 1}^{n_j}a_{ji}v_{ji} = 0\quad (a_{ij} \in F)$$
+        Each of the inner sums sums to a term in $V_{\lambda_j}$. Thus, by theorem 62, for all $j$,
+        $$\sum_{i = 1}^{n_j}a_{ji}v_{ji} = 0$$
+        Thus, each of the $a_{ji}$ is $0$.
+     \end{proof}
+\end{colorthm}
+
+\begin{colordefn}[Geometric and algebraic multiplicity of eigenvalues]
+    Let $F$ be a field, $V$ be a finite-dimenstional vector space over $F$, and $T \colon V \to V$ a linear transformation. Suppose that $\lambda$ is an eigenvalue of $T$. Then, we call $m_{\lambda} = \dim V_{\lambda}$ the \textbf{geometric multiplicity of $\lambda$}. Furthermore, we denote $d_{\lambda}$ to be the \textbf{algebraic multiplicity of $\lambda$}, which is defined to be the multiplicity of the root $\lambda$ in $C_T(\lambda)$.
+\end{colordefn}
+
+\begin{colorthm}
+    Let $F$ be a field. Suppose that $B_1 \in \Mat_{k\times k}(F)$, $B_2 \in \Mat_{(n-k)\times(n - k)}(F)$. Then, if
+    $$A = \begin{bmatrix}
+        B_1 & * \\ 0 & B_2
+    \end{bmatrix} \in \Mat_{n\times n}(F)$$
+    Then,
+    $$C_A(\lambda) = C_{B_1}(\lambda)C_{B_2}(\lambda)$$
+\end{colorthm}
+
+\begin{colorthm}
+    Let $F$ be a field, $V$ be a finite-dimenstional vector space over $F$, and $T \colon V \to V$ a linear transformation. Suppose that $\lambda_0$ is an eigenvalue of $T$. Then,
+    $$m_{\lambda_0} \le d_{\lambda_0}$$
+    \tcbline
+    \begin{proof}
+        Suppose that $\{v_1, v_2, \dots v_{m_{\lambda_0}}\}$ is a basis of $V_{\lambda_0} = \ker(\lambda_0 \id_V - T)$. Extend it to be a basis of $V$, denoted $\{v_1, \dots v_{m_{\lambda_0}}, \dots v_n\}$.
+        Then, the matrix associated to $T$ with respect to this basis is
+        {
+        \renewcommand{\arraystretch}{0.6}
+        \setlength{\arraycolsep}{2pt}
+        $$\left[\begin{array}{cccc|c}
+            \lambda_0 & & & &
+            \multirow{4}{*}{\raisebox{-15pt}{\scalebox{2}{$*$}}} \\
+            & \lambda_0 & & &\\
+            & & \ddots & & \\
+            & & & \lambda_0 & \\[0.5em]
+            \hline
+            \multicolumn{4}{c|}{
+                \vphantom{\rule{0pt}{0.7cm}}
+                \scalebox{2}{$0$}
+            } &
+            \vphantom{\rule{0pt}{0.7cm}}
+            \makebox[1.2cm][c]{\scalebox{2}{$B$}}
+            \end{array}\right]$$}
+            for some $B \in \Mat_{(n - m_{\lambda_0})\times (n - m_{\lambda_0})}(F)$. Thus,
+        $$C_T(\lambda) = (\lambda - \lambda_0)^{m_{\lambda_0}}C_B(\lambda)$$
+    \end{proof}
+\end{colorthm}
+
+\begin{colorthm}[Condition on Diagnolizability]
+    Let $F$ be a field, $V$ be a finite-dimenstional vector space over $F$, and $T \colon V \to V$ a linear transformation. Then, $T$ is diagnolizable if and only if $C_T(\lambda)$ splits and for each eigenvalue of $T$, $m_{\lambda} = d_{\lambda}$.
+    \tcbline
+    \begin{proof}
+        Suppose that $\dim V = n$.
+        We first show the reverse direction. Suppose that $C_{T}(\lambda)$ splits and the geometric and algebraic multiplicities of each eigenvalue of $T$ are equal.
+
+        Let $\lambda_1, \lambda_2, \dots \lambda_k$ be the eigenvalues of $T$ and roots of $C_T(\lambda)$. Then, for $1 \le i \le k$, take $B_k$ to be a basis of $V_{\lambda_k}$. Observe that
+        $$\abs{B_k} = \dim V_{\lambda_k} = m_{\lambda_0} = d_{\lambda_0}$$
+        We claim that a basis that satisfies diagonalizability is
+        $$B \equiv \bigcup_{j=1}^k B_j$$
+        By theorem 64, $B$ is linearly independent. Furthermore, by theorem 62, each of the $B_j$ are pairwise disjoint. Thus,
+        $$\dim \left(\vspan B\right) = \abs{B} = \sum_{j=1}^k \abs{B_j} = \sum_{j=1}^k \dim V_{\lambda_j} = \sum_{j=1}^k m_{\lambda_j} = \sum_{j=1}^k d_{\lambda_j} \overset{(A)}{=} \deg C_T(\lambda) = n$$
+        Observe that equality (A) only holds if $C_T(\lambda)$ splits. Thus, $B$ is a basis of $V$ consisting of eigenvectors of $T$. Therefore, $T$ is diagonalizable.
+
+        Now, we show the forward direction. Suppose that $T$ is diagonalizable. Then, there exists a diagonal matrix $D \in \Mat_{n\times n}(F)$ associated to $T$. For $1\le i \le n$, let $\lambda_i$ be the entry in the $i$-th row and $i$-th column of $D$. By computation,
+        \begin{equation}
+        C_T(\lambda) = \det (\lambda I_n - D)= \prod_{i=1}^n(\lambda - \lambda_i) \label{eq:67_1}
+        \end{equation}
+        Thus, $C_{T}(\lambda)$ splits.
+
+        By definition, each $\lambda_i$ is an eigenvalue of $T$. Furthermore, the geometric multiplicity of $\lambda_i$ is equal to number of times that it appears in $D$, as each basis vector of the diagonal basis that corresponds to eigenvalue $\lambda_i$ is a basis vector of $V_{\lambda_i}$. In other words, 
+        $$m_{\lambda_i} = \dim V_{\lambda_i} = \abs{\{j \in \{1, 2, \dots, n\}\, \vert \, \lambda_j = \lambda_i\}}$$ 
+        
+        Similarly, from equation \eqref{eq:67_1}, it is clear that 
+        $$d_{\lambda_i} = \abs{\{j \in \{1, 2, \dots, n\}\, \vert \, \lambda_j = \lambda_i\}} = m_{\lambda_i}$$
+        Thus, the proof is complete.
+    \end{proof}
+    
+\end{colorthm}
+
+% \begin{colordefn}[$T$-Invariant subspace]
+%     Let $F$ be a field, $V$ be a finite-dimenstional vector space over $F$, and $T \in \Hom(V, V)$. We call a subspace $W \subseteq W$ a \textbf{$T$-invariant} subspace if $$
+    
+% \end{colordefn}
+
+\end{document}
+
+

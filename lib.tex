@@ -1,0 +1,169 @@
+\usepackage[english]{babel}
+\usepackage[top=1.5cm,bottom=2cm,left=2.5cm,right=2.5cm,marginparwidth=1.75cm]{geometry}
+\usepackage{amsthm, amssymb, amsfonts}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{url}
+\usepackage{cancel}
+\usepackage[normalem]{ulem}
+\usepackage{fullpage}
+\usepackage[inline]{asymptote}
+\usepackage{quiver}
+\usepackage[most]{tcolorbox}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{multicol, multirow}
+\usepackage{enumitem}
+\usepackage{arydshln}
+
+\tcbuselibrary{listings, breakable}
+\tcbuselibrary{theorems}
+
+
+% Use regular mathbb font
+\AtBeginDocument{
+  \let\mathbb\relax
+  \DeclareMathAlphabet{\mathbb}{U}{msb}{m}{n}
+}
+
+
+% \theoremstyle{definition} % Makes text in theorems and definitions not be italicized
+% \newtheorem{thm}{Theorem} % 1st argument is what you want to call it in your code, 2nd is what you want it to look like on the paper
+% \newtheorem{cor}{Corollary}
+% \newtheorem{conj}{Conjecture}
+% \newtheorem{lem}{Lemma}
+% \newtheorem{defn}{Definition}
+% \newtheorem{prop}{Property}
+% \newtheorem{clm}{Claim}
+
+\newcounter{thm}
+\newcounter{defn}
+\setcounter{thm}{0}
+\setcounter{defn}{0}
+\newcommand{\waffle}[0]{
+    \null\hfill\tikz[baseline=-1mm, line width=0.2mm]{
+        \draw (0,0) circle (5pt);
+        \draw (0, -.17) -- (0, 0.17);
+        \draw (-.17, 0) -- (0.17, 0);
+        \draw (0.08, -.15) -- (0.08, 0.15);
+        \draw (-0.08, -.15) -- (-0.08, 0.15);
+        \draw (-.15, 0.08) -- (0.15, 0.08);
+        \draw (-.15, -0.08) -- (0.15, -0.08);
+    }
+}
+\newcommand{\makeheading}[3]{\noindent \textbf{\LARGE {#1}} \\
+\noindent \textbf{#2} \hfill \textbf{#3} \par}
+
+\renewcommand\qedsymbol{\waffle}
+
+\newcommand{\BN}{\ensuremath{\mathbb N}}
+\newcommand{\BR}{\ensuremath{\mathbb R}}
+\newcommand{\BC}{\ensuremath{\mathbb C}}
+\newcommand{\PP}{\ensuremath{\mathbb P}}
+\newcommand{\BZ}{\ensuremath{\mathbb Z}}
+\newcommand{\BQ}{\ensuremath{\mathbb Q}}
+\newcommand{\A}{\ensuremath{\mathbb A}}
+\newcommand{\BT}{\ensuremath{\mathbb T}}
+\newcommand{\BH}{\ensuremath{\mathbb H}}
+\newcommand{\BI}{\ensuremath{\mathbb I}}
+\newcommand{\BS}{\ensuremath{\mathbb S}}
+\newcommand{\BF}{\ensuremath{\mathbb F}}
+
+\newcommand{\abs}[1]{\ensuremath{\lvert#1\rvert}}
+
+% \renewcommand{\theequation}{\arabic{thm}.*}
+% Arg 1 (O{}): Optional key-value styling argument, defaults to empty
+% Arg 2 (o):   Optional title string argument (lowercase 'o' means no default)
+\NewTColorBox[use counter=thm]{colorthm}{ O{} o }{
+    breakable,
+    colback=RoyalBlue!5!white,
+    colframe=RoyalBlue!75!black,
+    IfValueT={#2}{label={#2}},
+    title={Theorem \thethm\ifblank{#1}{}{: #1}},
+    title after break={Theorem \thethm\ (continued)},
+    parbox=false, % Allows for indents in the boxes
+    fontupper=\sloppy % Forces compiler to break the line instead of overflowing
+}
+
+
+% \newtcbtheorem[number within=section]{colorthm}{Theorem}{
+%     breakable,
+%     colback=RoyalBlue!5!white,
+%     colframe=RoyalBlue!75!black,
+%     fonttitle=\bfseries,
+%     separator sign={:},
+%     parbox=false,
+%     fontupper=\sloppy
+% }{thm}
+
+\NewTColorBox[use counter=defn]{colordefn}{ O{} o }{
+    breakable,
+    colback=WildStrawberry!5!white,
+    colframe=WildStrawberry!75!black,
+    title={Definition \thedefn\ifblank{#1}{}{: #1}},
+    title after break={Definition \thedefn (continued)},
+    parbox=false, % Allows for indents in the boxes
+    fontupper=\sloppy % Forces compiler to break the line instead of overflowing
+}
+
+
+% \newenvironment{colordefn}[1]
+% {
+% \addtocounter{defn}{1}
+% \begin{tcolorbox}[colback=WildStrawberry!5!white,colframe=WildStrawberry!75!black,title={Definition \arabic{defn}: #1},breakable]
+% }
+% {\end{tcolorbox}}
+
+% \NewTColorBox{colordefn}{ O{} o }{
+%     breakable,
+%     colback=Lavender!5!white,
+%     colframe=VioletRed!75!black,
+%     title={Observation \arabic{defn}},
+%     IfValueT={#1}{title = {Definition \arabic{defn}: #1}},
+%     title after break={Definition \arabic{defn} (continued)},
+%     before upper = {\addtocounter{defn}{1}}
+% }
+
+% \newenvironment{colorobs}[1] % Colored observation box
+% {
+% \begin{tcolorbox}[colback=Lavender!5!white,colframe=VioletRed!75!black,title={#1},breakable]
+% }
+% {\end{tcolorbox}}
+
+
+
+
+% Cheat sheet
+% \begin{align}
+%     x &= 1 + (4 \times 4) \\
+%     &= 16
+% \end{align}
+% \begin{tabular}{c||c}
+%     a & b \\
+%     \hline
+%     c & d
+% \end{tabular}
+% \begin{itemize}
+%     \item t
+% \end{itemize}
+% \begin{thm}
+% \end{thm}
+% \begin{proof}
+% \end{proof}
+% Use this to reset theorem, definition counters, etc.
+% \setcounter{thm}{0} 
+% \setmytitle{TITLE GOES HERE}
+% \setmyauthor{Sasha Zhukov}
+% \setmydate{DATE GOES HERE}
+% \begin{colorthm}{test}
+    
+% \end{colorthm}
+
+% \begin{colordefn}{test1}
+%     $5x = 17$
+% \end{colordefn}
+
+% \begin{colorobs}{observation / axioms}
+%     blah
+% \end{colorobs}
