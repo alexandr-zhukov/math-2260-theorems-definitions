@@ -1558,7 +1558,7 @@ Suppose that $F$ is a field, and $A \in \Mat_{n\times n}(F)$. Then, the followin
     Let $F$ be a field, $V$ be a finite-dimensional vector space over $F$ and $T \colon V \to V$ be linear. We say a subspace $W$ of $V$ is a \textbf{$T$-invariant subspace of $V$} if $T(W) \subseteq W$.
 \end{colordefn}
 
-\section*{Lecture 20 - 11/11}
+\section*{Lecture 20 - 11/11/26}
 
 \begin{colorthm}[][thm:t68]
    Let $F$ be a field, $V$ be a finite-dimensional vector space over $F$ and $T \colon V \to V$ be linear. Suppose that $W$ is a $T$-invariant subspace of $V$. Then,
@@ -1701,7 +1701,7 @@ Suppose that $F$ is a field, and $A \in \Mat_{n\times n}(F)$. Then, the followin
 \end{colorthm}
 
 \begin{colordefn}[Annihilating Polynomials]
-    Let $F$ be a field, $V$ be a finite-dimensional vector space over $F$  $T \colon V \to V$ be linear, and $A \in \Mat_{n \times n}(F)$. Suppose that $g(x) = a_m x^m + \dots a_1 x + a_0 \in F[x]$. Define
+    Let $F$ be a field, $V$ be a finite-dimensional vector space over $F$, and  $T \colon V \to V$ be linear, and $A \in \Mat_{n \times n}(F)$. Suppose that $g(x) = a_m x^m + \dots a_1 x + a_0 \in F[x]$. Define
     $$g(T) \equiv a_m T^m + \dots + a_1 T + a_0 \id_V \in \Hom(V)$$
     Similarly, define
     $$g(A) \equiv a_m A^m + \dots + a_1 A + \dots a_0 I \in \Mat_{n \times n}(F)$$
@@ -1710,7 +1710,7 @@ Suppose that $F$ is a field, and $A \in \Mat_{n\times n}(F)$. Then, the followin
 \end{colordefn}
 
 \begin{colorthm}[Cayley-Hamilton Theorem]
-     Let $F$ be a field, $V$ be a finite-dimensional vector space over $F$  $T \colon V \to V$ be linear. Then, the characteristic polynomial of $T$ is an annihilating polynomial of $T$. In other words
+     Let $F$ be a field, $V$ be a finite-dimensional vector space over $F$ and $T \colon V \to V$ be linear. Then, the characteristic polynomial of $T$ is an annihilating polynomial of $T$. In other words
      $$C_T(T) = 0$$
      \tcbline
      \begin{proof}
@@ -1718,6 +1718,128 @@ Suppose that $F$ is a field, and $A \in \Mat_{n\times n}(F)$. Then, the followin
         $$C_T(T)(v) = g(T)(f_v(T)(v)) = g(T)(0) = 0$$
      \end{proof}
 \end{colorthm}
+
+\section*{Lecture 21 - 11/16/26}
+
+\begin{colorthm}[][thm:t74]
+    Let $F$ be a field, $V$ be a finite-dimensional vector space over $F$ and $T \colon V \to V$ be linear. Suppose that $f(\lambda) \in F[\lambda]$ is an annihilating polynomial of $T$ and that there exist pariwise coprime ($\nexists g$, $\deg g \ge 1$ and $g \mid f_i, g \mid f_j$) polynomials $f_1(\lambda), f_2(\lambda), \dots f_k(\lambda) \in F[\lambda]$ such that
+    $$f(\lambda) = f_1(\lambda)f_2(\lambda) \cdots f_k(\lambda)$$
+    Then,
+    $$V = \ker f_1(T) \oplus \ker f_2(T) \oplus \cdots \oplus \ker f_k (T)$$
+    \tcbline
+    \begin{proof}
+        For $1 \le i \le k$, define
+        $$\hat{f}_i = f(\lambda) / f_i \quad (\text{shorthand to reduce notation})$$
+        Then, since they are pairwise coprime,
+        $$\gcd(\hat{f}_1, \hat{f}_2, \dots \hat{f}_k) = 1$$
+        By B\'{e}zout's lemma for polynomials, there must exist $p_1(x), p_2(x), \dots p_k(x) \in F[x]$ such that
+        $$p_1(T)\hat{f}_1(T) + p_2 (T) \hat{f}_2(T) + \dots + p_k(T) \hat{f}_k(T) = \id_V$$
+        Now, suppose that $v \in V$. Then,
+        $$v =p_1(T)\hat{f}_1(T)(v) + p_2 (T) \hat{f}_2(T)(v) + \dots + p_k(T) \hat{f}_k(T)(v)$$
+        For each $1 \le i \le k$, we have that $p_i(T)\hat{f}_i(T)(v) \in \ker f_i(T)$, since $$f_i(T)p_i(T)\hat{f}_i(T) = p_i(T) f_i(T)\hat{f}_i(T) = p_i(T)f(T) = 0$$
+        Thus,
+        $$V = \ker f_1(T) + \dots + \ker f_k(T)$$
+
+        We show that the sum is direct by showing that for all $i$,
+        $$\ker f_i(T) \cap \left(\sum_{j \ne i}\ker f_j(T)\right) = \{0\}$$
+        Observe that if $v \in \ker f_j(T)$, then $\forall g(x) \in F[x]$, we must have that $v \in \ker g(T)f_j(T)$. Thus, 
+        $$\ker f_j(T) \subseteq \ker \left(\prod_{j \ne i}f_{j}(T)\right) = \ker \hat{f_i}(T)$$
+        Therefore,
+        $$\sum_{j \ne i}\ker f_j(T) \subseteq \sum_{j \ne i} \ker \left(\prod_{j \ne i}f_{j}(T)\right) = \sum_{j \ne i} \ker \hat{f}_i(T) = \ker \hat{f}_i(T)$$
+        
+        Now, suppose that $v \in \ker f_i(T)$ and $v \in \ker \hat{f}_i(T)$. By B\'{e}zout's lemma for polynomials, there exist $q_1(\lambda), q_2(\lambda) \in F[\lambda]$ such that
+        $$q_1(\lambda)f_i(\lambda) + q_2(\lambda)\hat{f}_i(\lambda) = 1 \implies v = q_1(T)f_i(T)(v) + q_2(T)\hat{f}_i(T)(v) = q_1(T)(0) + q_2(T)(0) = 0$$
+    \end{proof}
+\end{colorthm}
+
+\begin{colordefn}[Minimal Annihilating Polynomial]
+    Let $F$ be a field, $V$ be a finite-dimensional vector space over $F$ and $T \colon V \to V$ be linear. Define
+    $$\ell \equiv \min \left\{m \in \BZ^{+} \mid \{\id_V, T, \dots T^{m-1}\} \subseteq \Hom(V, V) \text{ is linearly independent}\right\}$$
+    Then, there exist unique $c_0, c_1, \dots c_{\ell-1} \in F$ such that
+    $$T^{\ell} = c_0 \id_V + c_1 T + \dots + c_{\ell - 1}T^{\ell - 1}$$
+    We call
+    $$m_T \equiv x^\ell - c_{\ell - 1}x^{\ell - 1} - \dots - c_1 x - c_0$$
+    the \textbf{minimal annihilating polynomial of $T$}.
+\end{colordefn}
+
+\begin{colorthm}[Minimal Annihilating Polynomial is well defined]
+     Let $F$ be a field, $V$ be a finite-dimensional vector space over $F$ and $T \colon V \to V$ be linear. Then, let $m_T$ be the minimal annihilating polynomial of $T$. Then, if $f \in F[x]$ is an annihilating polynomial of $T$,$$m_T \mid f$$
+     \tcbline
+     \begin{proof}
+        By the division algorithm, there exist $q(x), r(x) \in F[x]$ with $\deg r < \deg m_T$ such that
+        $$f(x) = q(x)m_T(x) + r(x)$$
+        Then,
+        $$r(T) = f(T) - q(T)m_T(T) = 0 - q(T)(0) = 0$$
+        But, since $r(T) \in \vspan\{\id_V, T, \dots T^{\deg m_T - 1}\}$, it can only equal zero if each of its coefficients is zero, since $$\{\id_V, T, \dots T^{\deg m_T - 1}\}$$ is linearly independent.
+        Thus, $f(x) = q(x)m_T(x) \implies m_T(x) \mid q(x)$.
+     \end{proof}
+\end{colorthm}
+
+\begin{colorthm}[Diagnolizability and the minimal polynomial]
+    Let $F$ be a field, $V$ be a finite-dimensional vector space over $F$ and $T \colon V \to V$ be linear. Let $m_T$ be the minimal annihilating polynomial of $T$, and suppose that it splits, so that
+    $$m_T(\lambda) = (\lambda - \lambda_1)^{\ell_1}(\lambda - \lambda_2)^{\ell_2}\cdots (\lambda - \lambda_k)^{\ell_k}$$
+    for some $\lambda_1, \dots \lambda_k, \ell_1, \dots \ell_k \in F$.
+    
+    Then, $T$ is diagnolizable if and only if $\ell_1 = \ell_2 = \cdots \ell_k = 1$.
+    \tcbline
+    \begin{proof}
+        We first prove the reverse direction. Suppose that each of the $\ell_i$ equals $1$. Then, by theorem \ref{thm:t74}, we have that
+        $$V = \bigoplus_{i=1}^{k}\ker(T - \lambda_i \id_V) = \bigoplus_{i=1}^{k}V_{\lambda_i}$$
+        where $V_{\lambda_i}$ is the $\lambda_i$-eigenspace of $T$. Thus, $T$ is diagnolizable under the diagnolization basis that is the union of the bases of each of the $V_{\lambda_i}$
+
+        Now, we show the reverse direction. Suppose that $T$ is diagnolizable. Then, there exists a basis of $V$ such that the matrix associated to $T$ is
+        $${
+            \renewcommand{\arraystretch}{0.3}
+            \setlength{\arraycolsep}{1pt}
+            \left[\begin{array}{cccccccccc}
+            \lambda_1  \\
+            & \ddots  \\
+            && \lambda_1  \\
+            &&& \lambda_2  \\
+            &&&& \ddots  \\
+            &&&&& \lambda_2  \\
+            &&&&&& \ddots  \\
+            &&&&&&& \lambda_k  \\
+            &&&&&&&& \ddots \\
+            &&&&&&&&& \lambda_k
+        \end{array}\right]}$$
+    \end{proof}
+    Observe that since this matrix is diagonal, applying $m_T$ to it is equivalent to applying $m_T$ to each entry. Of course, $m_T$ of this matrix must be zero, so for all $i$, $m_T(\lambda_i) = 0$. Thus, $\lambda_i$ is a root of $m_T$, so
+    $$(\lambda - \lambda_1)(\lambda - \lambda_2) \cdots (\lambda - \lambda_k) \mid m_T(\lambda)$$
+    However, we showed that $m_T$ must divide all annihilating polynomials of $T$. Thus, $m_T(\lambda)$ must equal $(\lambda - \lambda_1)(\lambda - \lambda_2) \cdots (\lambda - \lambda_k)$.
+\end{colorthm}
+
+\begin{colorthm}[Decomposition of a vector space into generalized eigenspace]
+    Let $F$ be a field, $V$ be a finite-dimensional vector space over $F$ and $T \colon V \to V$ be linear. Let $m_T$ be the minimal annihilating polynomial of $T$, and suppose that $m_T$ splits. 
+    $$m_T(\lambda) = (\lambda - \lambda_1)^{\ell_1}(\lambda - \lambda_2)^{\ell_2}\cdots (\lambda - \lambda_k)^{\ell_k}$$
+    Then,
+    $$V = \ker (T - \lambda_1 \id_V)^{\ell_1} \oplus \ker (T - \lambda_2 \id_V)^{\ell_2} \oplus \cdots \oplus \ker (T - \lambda_k \id_V)^{\ell_k}$$
+\end{colorthm}
+
+% \section*{Lecture 21 - 11/28/26}
+
+% \begin{colorthm}[Jordan Normal Form of a Nilpotent Linear Transformation]
+%     Let $F$ be a field, $V$ be a finite-dimensional vector space over $F$ and $T \colon V \to V$ be a nilpotent linear transformation. Then, there exist integers $n_1 \ge n_2 \ge \cdots \ge n_k > 0$ and a basis of $V$ such that the matrix associated to $T$ is
+%     $$\begin{bmatrix}
+%         J_{n_1} & & & \\
+%         & J_{n_2} & &  \\
+%         && \ddots & \\
+%         &&& J_{n_k}
+%     \end{bmatrix}$$
+%     where
+%     $$J_{n_i} \equiv \begin{bmatrix}
+%         0 & 1 &&& \\
+%         & 0 & 1 && \\
+%         & & \ddots & \ddots & \\
+%         &&& 0 & 1 \\
+%         &&&& 0
+%     \end{bmatrix} \in \Mat_{n_i \times n_i}(F)$$
+%     \tcbline
+%     \begin{proof}
+%     \end{proof}
+% \end{colorthm}
+
+
 
 \end{document}
 
